@@ -1,7 +1,8 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
 
-// A log-style table. On small screens each row becomes a stacked card using the column labels.
+// A log-style table. Cells stay on one line except the main text column (mobileFull).
+// On small screens each row becomes a stacked card using the column labels.
 const DataTable = ({ columns, rows, rowKey = (row) => row._id, empty, loading, skeletonRows = 5 }) => {
   if (loading) {
     return (
@@ -31,7 +32,7 @@ const DataTable = ({ columns, rows, rowKey = (row) => row._id, empty, loading, s
             {rows.map((row) => (
               <tr key={rowKey(row)} className="border-b border-rule align-middle transition-colors hover:bg-paper-2/70">
                 {columns.map((column) => (
-                  <td key={column.key} className={cn("px-3 py-3.5 first:pl-0 last:pr-0", column.align === "right" && "text-right", column.className)}>
+                  <td key={column.key} className={cn("px-3 py-3.5 first:pl-0 last:pr-0", !column.mobileFull && "whitespace-nowrap", column.align === "right" && "text-right", column.className)}>
                     {column.render ? column.render(row) : row[column.key]}
                   </td>
                 ))}
