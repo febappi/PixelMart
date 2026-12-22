@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import DataTable from "@/components/dashboard/DataTable";
 import PageHeader from "@/components/dashboard/PageHeader";
 import TableToolbar from "@/components/dashboard/TableToolbar";
-import { initialsOf } from "@/components/layout/Navbar";
 import ConfirmDialog from "@/components/reviews/ConfirmDialog";
 import EmptyState from "@/components/shared/EmptyState";
 import NativeSelect from "@/components/shared/NativeSelect";
@@ -16,7 +15,7 @@ import Pagination from "@/components/shared/Pagination";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { useApi } from "@/hooks/useApi";
 import { apiFetch } from "@/lib/api";
-import { formatDate } from "@/lib/format";
+import { formatDate, initialsOf } from "@/lib/format";
 import { toQuery } from "@/lib/query";
 import { roleLabels } from "@/lib/roles";
 

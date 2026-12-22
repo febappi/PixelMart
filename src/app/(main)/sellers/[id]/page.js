@@ -1,10 +1,9 @@
 import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { initialsOf } from "@/components/layout/Navbar";
 import ProductCard from "@/components/products/ProductCard";
 import EmptyState from "@/components/shared/EmptyState";
-import { formatDate } from "@/lib/format";
+import { formatDate, initialsOf } from "@/lib/format";
 import { publicFetch } from "@/lib/server-api";
 
 export async function generateMetadata({ params }) {

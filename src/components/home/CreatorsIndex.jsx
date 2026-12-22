@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { initialsOf } from "@/components/layout/Navbar";
 import Reveal from "@/components/shared/Reveal";
+import { initialsOf } from "@/lib/format";
 
 // Featured creators as an index: each one's approved product count set as a measured figure
 const CreatorsIndex = ({ creators = [] }) => (

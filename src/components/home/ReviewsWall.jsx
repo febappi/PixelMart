@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { BadgeCheck } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { initialsOf } from "@/components/layout/Navbar";
 import Reveal from "@/components/shared/Reveal";
 import { Stars } from "@/components/shared/Stars";
-import { formatDate } from "@/lib/format";
+import { formatDate, initialsOf } from "@/lib/format";
 
 // Real reviews from verified buyers, each tied to its product
 const ReviewsWall = ({ reviews = [] }) => (

@@ -8,10 +8,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import Logo from "@/components/layout/Logo";
-import { initialsOf, useLogout } from "@/components/layout/Navbar";
+import { useLogout } from "@/components/layout/Navbar";
 import { roleLabels } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import { dashboardNav, isNavActive } from "./nav";
+import { initialsOf } from "@/lib/format";
 
 const NavList = ({ items, pathname, onNavigate }) => (
   <ul className="space-y-1">

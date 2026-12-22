@@ -40,3 +40,7 @@ export const timeAgo = (value) => {
 export const finalPrice = (product) => product?.discountPrice ?? product?.price ?? 0;
 
 export const orderNumber = (order) => order?.orderNumber || `PM-${String(order?._id || "").slice(-8).toUpperCase()}`;
+
+// Up to two initials for avatar fallbacks ("Nadia Rahman" -> "NR")
+export const initialsOf = (name = "") =>
+  name.split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "PM";

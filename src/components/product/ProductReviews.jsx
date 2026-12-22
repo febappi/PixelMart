@@ -7,13 +7,12 @@ import { BadgeCheck, MessageSquareText } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { initialsOf } from "@/components/layout/Navbar";
 import ConfirmDialog from "@/components/reviews/ConfirmDialog";
 import ReviewForm from "@/components/reviews/ReviewForm";
 import EmptyState from "@/components/shared/EmptyState";
 import { Stars } from "@/components/shared/Stars";
 import { apiFetch } from "@/lib/api";
-import { formatDate } from "@/lib/format";
+import { formatDate, initialsOf } from "@/lib/format";
 
 const reasons = {
   own_product: "Sellers cannot review their own products.",

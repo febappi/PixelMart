@@ -14,6 +14,7 @@ import { authClient } from "@/lib/auth-client";
 import { dashboardPaths, roleLabels } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import Logo from "./Logo";
+import { initialsOf } from "@/lib/format";
 
 const links = [
   { href: "/", label: "Home" },
@@ -21,9 +22,6 @@ const links = [
   { href: "/become-seller", label: "Become a seller" },
   { href: "/about", label: "About" },
 ];
-
-export const initialsOf = (name = "") =>
-  name.split(" ").filter(Boolean).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("") || "PM";
 
 const isActive = (pathname, href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 

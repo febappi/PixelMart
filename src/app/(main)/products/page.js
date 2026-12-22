@@ -15,7 +15,7 @@ export default async function ExplorePage({ searchParams }) {
   const query = Object.fromEntries(ALLOWED.map((key) => [key, typeof params[key] === "string" ? params[key] : ""]));
   const [result, categories] = await Promise.all([
     publicFetch(`/products${toQuery({ ...query, limit: 12 })}`, { revalidate: 0 }),
-    publicFetch("/categories", { revalidate: 300 }),
+    publicFetch("/categories", { revalidate: 60 }),
   ]);
 
   return (

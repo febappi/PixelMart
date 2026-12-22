@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChevronRight, RefreshCw } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { initialsOf } from "@/components/layout/Navbar";
 import InspectionReport from "@/components/product/InspectionReport";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductReviews from "@/components/product/ProductReviews";
@@ -10,7 +9,7 @@ import PurchasePanel from "@/components/product/PurchasePanel";
 import ProductCard from "@/components/products/ProductCard";
 import { Rating } from "@/components/shared/Stars";
 import StatusBadge from "@/components/shared/StatusBadge";
-import { formatDate } from "@/lib/format";
+import { formatDate, initialsOf } from "@/lib/format";
 import { getSessionUser } from "@/lib/session";
 import { publicFetch, serverFetch } from "@/lib/server-api";
 
