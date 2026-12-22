@@ -1,0 +1,281 @@
+/* PixelMart design system. Theme: Vantage (steel colourway), dark only.
+   Idea: every product is inspected before you buy. Steel ink on blue-black, Geologica with sharpened
+   corners, hairline frames marked only at their corners, one lime signal for found, live and buy. */
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Vantage tokens */
+  --color-paper: oklch(13.5% 0.012 235);
+  --color-paper-2: oklch(17% 0.014 235);
+  --color-paper-3: oklch(21% 0.016 235);
+  --color-ink: oklch(95% 0.006 230);
+  --color-ink-2: oklch(82% 0.012 230);
+  --color-muted: oklch(68% 0.016 230);
+  --color-rule: oklch(27% 0.014 235);
+  --color-rule-2: oklch(34% 0.016 235);
+  --color-lime: oklch(89% 0.19 126);
+  --color-lime-hi: oklch(93% 0.17 126);
+  --color-lime-ink: oklch(19% 0.04 126);
+  --color-danger: oklch(70% 0.17 25);
+  --color-warn: oklch(82% 0.14 80);
+  --point-lo: oklch(42% 0.04 245);
+  --point-mid: oklch(70% 0.04 232);
+  --point-hi: oklch(96% 0.02 215);
+  --tick: 10px;
+  --dur-short: 160ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* shadcn variables mapped onto Vantage */
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+  --card: var(--color-paper-2);
+  --card-foreground: var(--color-ink);
+  --popover: var(--color-paper-2);
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-lime);
+  --primary-foreground: var(--color-lime-ink);
+  --secondary: var(--color-paper-3);
+  --secondary-foreground: var(--color-ink);
+  --muted: var(--color-paper-2);
+  --muted-foreground: var(--color-muted);
+  --accent: var(--color-paper-3);
+  --accent-foreground: var(--color-ink);
+  --destructive: var(--color-danger);
+  --border: var(--color-rule);
+  --input: var(--color-rule-2);
+  --ring: var(--color-lime);
+  --chart-1: var(--color-lime);
+  --chart-2: var(--point-mid);
+  --chart-3: var(--point-lo);
+  --chart-4: oklch(78% 0.06 232);
+  --chart-5: oklch(55% 0.05 240);
+  --radius: 4px;
+  --sidebar: var(--color-paper);
+  --sidebar-foreground: var(--color-ink-2);
+  --sidebar-primary: var(--color-lime);
+  --sidebar-primary-foreground: var(--color-lime-ink);
+  --sidebar-accent: var(--color-paper-2);
+  --sidebar-accent-foreground: var(--color-ink);
+  --sidebar-border: var(--color-rule);
+  --sidebar-ring: var(--color-lime);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-geologica), ui-sans-serif, system-ui, sans-serif;
+  --color-paper: var(--color-paper);
+  --color-paper-2: var(--color-paper-2);
+  --color-paper-3: var(--color-paper-3);
+  --color-ink: var(--color-ink);
+  --color-ink-2: var(--color-ink-2);
+  --color-steel: var(--color-muted);
+  --color-rule: var(--color-rule);
+  --color-rule-2: var(--color-rule-2);
+  --color-lime: var(--color-lime);
+  --color-lime-hi: var(--color-lime-hi);
+  --color-lime-ink: var(--color-lime-ink);
+  --color-danger: var(--color-danger);
+  --color-warn: var(--color-warn);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
+  --radius-3xl: 10px;
+  --radius-4xl: 12px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  html {
+    @apply font-sans;
+    color-scheme: dark;
+    background: var(--color-paper);
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-weight: 300;
+    font-size: 17px;
+    line-height: 1.6;
+    font-variation-settings: "SHRP" 0;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3,
+  .display {
+    font-family: var(--font-heading);
+    font-weight: 300;
+    font-variation-settings: "SHRP" 100;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    color: var(--color-ink);
+    overflow-wrap: break-word;
+    min-width: 0;
+    text-wrap: balance;
+  }
+  h4,
+  h5,
+  h6 {
+    font-weight: 400;
+    color: var(--color-ink);
+  }
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [tabindex] {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-lime);
+    outline-offset: 2px;
+    transition: none;
+  }
+  ::selection {
+    background: var(--color-lime);
+    color: var(--color-lime-ink);
+  }
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-muted);
+  }
+}
+
+@layer components {
+  /* Page container: capped and centred; at wide screens only the gutters grow */
+  .shell {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+
+  /* Section heading style used on every page */
+  .section-title {
+    font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem);
+  }
+  .section-lead {
+    color: var(--color-ink-2);
+    max-width: 46ch;
+  }
+
+  /* Hairline frame drawn only at its four corners */
+  .ticks {
+    position: relative;
+  }
+  .ticks::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border: 1px solid var(--color-rule-2);
+    -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, #000 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+    mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, #000 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+    transition: border-color var(--dur-short) var(--ease-out);
+  }
+  .ticks-lime::before {
+    border-color: var(--color-lime);
+  }
+
+  /* Measured figures: tabular numbers, the unit a step smaller and muted */
+  .num {
+    font-variant-numeric: tabular-nums;
+    font-weight: 400;
+  }
+  .num .u {
+    color: var(--color-muted);
+    font-size: 0.75em;
+    margin-left: 0.15em;
+  }
+
+  /* A label: body face, a step smaller, sentence case, never tracked capitals */
+  .label {
+    font-size: 0.82rem;
+    font-weight: 400;
+    color: var(--color-muted);
+  }
+
+  /* Live marker for what is found or current */
+  .live-dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--color-lime);
+  }
+
+  .card-lift {
+    transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .card-lift:hover {
+      transform: translateY(-3px);
+    }
+    .card-lift:hover.ticks::before {
+      border-color: var(--color-lime);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-lift:hover {
+    transform: none;
+  }
+}
+
+@keyframes scan {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(300%); }
+}
