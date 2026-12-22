@@ -11,6 +11,7 @@ const columns = [
       { href: "/products", label: "Explore products" },
       { href: "/products?sort=popular", label: "Best selling" },
       { href: "/products?sort=newest", label: "Recently added" },
+      { href: "/compare", label: "Compare products" },
       { href: "/become-seller", label: "Become a seller" },
     ],
   },
