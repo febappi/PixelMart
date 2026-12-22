@@ -4,7 +4,7 @@ const globalForMongo = globalThis;
 
 // One client reused across hot reloads in development
 export const mongoClient =
-  globalForMongo.pixelmartMongo ?? new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017");
+  globalForMongo.pixelmartMongo ?? new MongoClient(process.env.MONGODB_URI || "mongodb://127.0.0.1:27017", { serverSelectionTimeoutMS: 8000 });
 
 if (process.env.NODE_ENV !== "production") {
   globalForMongo.pixelmartMongo = mongoClient;
