@@ -1,0 +1,143 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import AiRecommender from "@/components/home/AiRecommender";
+import CreatorsIndex from "@/components/home/CreatorsIndex";
+import EarningsCalculator from "@/components/home/EarningsCalculator";
+import HomeHero from "@/components/home/HomeHero";
+import HowItWorks from "@/components/home/HowItWorks";
+import ReviewsWall from "@/components/home/ReviewsWall";
+import TrendingLog from "@/components/home/TrendingLog";
+import WhyPixelMart from "@/components/home/WhyPixelMart";
+import ProductCard from "@/components/products/ProductCard";
+import EmptyState from "@/components/shared/EmptyState";
+import Reveal from "@/components/shared/Reveal";
+import SectionHeading from "@/components/shared/SectionHeading";
+import { publicFetch } from "@/lib/server-api";
+
+export default async function HomePage() {
+  const [featured, trending, categories, reviews, creators, stats] = await Promise.all([
+    publicFetch("/products/featured"),
+    publicFetch("/products/trending"),
+    publicFetch("/categories"),
+    publicFetch("/reviews/latest"),
+    publicFetch("/users/creators"),
+    publicFetch("/stats/home"),
+  ]);
+
+  const featuredProducts = featured || [];
+  const trendingProducts = (trending || []).filter((product) => product.totalSales > 0);
+  const reviewList = reviews || [];
+  const creatorList = creators || [];
+
+  return (
+    <>
+      <HomeHero categories={categories || []} stats={stats} />
+
+      <section className="shell py-20 md:py-28" aria-labelledby="featured-title">
+        <SectionHeading
+          title={<span id="featured-title">Featured products</span>}
+          lead="Approved listings with the best ratings right now. Each one shows its format, size and price before you open it."
+          action={
+            <Button render={<Link href="/products" />} variant="outline">
+              View all products <ArrowRight data-icon="inline-end" />
+            </Button>
+          }
+        />
+        {featuredProducts.length ? (
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredProducts.map((product, index) => (
+              <Reveal key={product._id} delay={(index % 3) * 0.06}>
+                <ProductCard product={product} priority={index < 3} />
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <EmptyState className="mt-12" title={featured ? "No products yet" : "Products could not be loaded"} text={featured ? "Approved products will appear here." : "The server did not respond. Please refresh in a moment."} />
+        )}
+      </section>
+
+      {trendingProducts.length > 0 && (
+        <section className="border-y border-rule bg-paper-2/40 py-20 md:py-28" aria-labelledby="trending-title">
+          <div className="shell">
+            <SectionHeading
+              title={<span id="trending-title">Trending now</span>}
+              lead="The sales log, ranked by completed purchases."
+              action={
+                <Button render={<Link href="/products?sort=popular" />} variant="outline">
+                  Best sellers <ArrowRight data-icon="inline-end" />
+                </Button>
+              }
+            />
+            <Reveal className="mt-10">
+              <TrendingLog products={trendingProducts} />
+            </Reveal>
+          </div>
+        </section>
+      )}
+
+      <section className="shell py-20 md:py-28" aria-labelledby="how-title">
+        <SectionHeading title={<span id="how-title">From search to download</span>} lead="Four steps, and nothing is hidden until after you pay." />
+        <div className="mt-14">
+          <HowItWorks />
+        </div>
+      </section>
+
+      <section className="border-y border-rule bg-paper-2/40 py-20 md:py-28" aria-labelledby="ai-title">
+        <div className="shell">
+          <SectionHeading
+            title={<span id="ai-title">Ask the scanner</span>}
+            lead="Describe the project you are working on. Our AI reads the catalogue and suggests the products that fit, with a reason for each."
+          />
+          <div className="mt-10">
+            <AiRecommender />
+          </div>
+        </div>
+      </section>
+
+      <section className="shell py-20 md:py-28" aria-labelledby="why-title">
+        <SectionHeading title={<span id="why-title">Why PixelMart</span>} lead="Built for buyers who want to know what they are getting, and creators who want to be paid fairly." />
+        <div className="mt-12">
+          <WhyPixelMart />
+        </div>
+      </section>
+
+      {reviewList.length > 0 && (
+        <section className="border-y border-rule bg-paper-2/40 py-20 md:py-28" aria-labelledby="reviews-title">
+          <div className="shell">
+            <SectionHeading title={<span id="reviews-title">What buyers say</span>} lead="Reviews can only be written by people who bought the product." />
+            <div className="mt-12">
+              <ReviewsWall reviews={reviewList} />
+            </div>
+          </div>
+        </section>
+      )}
+
+      {creatorList.length > 0 && (
+        <section className="shell py-20 md:py-28" aria-labelledby="creators-title">
+          <SectionHeading title={<span id="creators-title">Featured creators</span>} lead="The independent studios and makers behind the catalogue." />
+          <div className="mt-12">
+            <CreatorsIndex creators={creatorList} />
+          </div>
+        </section>
+      )}
+
+      <section className="border-t border-rule py-20 md:py-28" aria-labelledby="earn-title">
+        <div className="shell grid items-center gap-12 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <h2 id="earn-title" className="section-title">Sell what you make</h2>
+            <p className="section-lead mt-4">
+              Apply once, get approved by our team, and list your templates, kits and books. Work out what a month could look like.
+            </p>
+            <Button render={<Link href="/become-seller" />} size="lg" className="mt-8">
+              Become a seller <ArrowRight data-icon="inline-end" />
+            </Button>
+          </div>
+          <Reveal>
+            <EarningsCalculator />
+          </Reveal>
+        </div>
+      </section>
+    </>
+  );
+}
