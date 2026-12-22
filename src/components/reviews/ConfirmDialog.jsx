@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/alert-dialog";
 
 // A yes/no confirmation for destructive actions
-const ConfirmDialog = ({ open, onOpenChange, title, description, confirmLabel = "Confirm", onConfirm, busy }) => (
+const ConfirmDialog = ({ open, onOpenChange, title, description, confirmLabel = "Confirm", onConfirm, busy, destructive = true }) => (
   <AlertDialog open={open} onOpenChange={onOpenChange}>
     <AlertDialogContent>
       <AlertDialogHeader>
@@ -21,7 +21,7 @@ const ConfirmDialog = ({ open, onOpenChange, title, description, confirmLabel = 
       </AlertDialogHeader>
       <AlertDialogFooter>
         <AlertDialogCancel disabled={busy}>Cancel</AlertDialogCancel>
-        <AlertDialogAction variant="destructive" onClick={onConfirm} disabled={busy}>
+        <AlertDialogAction variant={destructive ? "destructive" : "default"} onClick={onConfirm} disabled={busy}>
           {busy ? "Working…" : confirmLabel}
         </AlertDialogAction>
       </AlertDialogFooter>
