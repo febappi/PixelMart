@@ -9,7 +9,7 @@ const HomeHero = ({ categories = [], stats }) => {
   const figures = [
     { value: stats?.products, unit: "products", label: "approved and listed" },
     { value: stats?.creators, unit: "creators", label: "selling today" },
-    { value: stats?.sales, unit: "downloads", label: "sold through checkout" },
+    { value: stats?.sales, unit: "sales", label: "sold through checkout" },
   ].filter((figure) => typeof figure.value === "number" && figure.value > 0);
 
   return (
@@ -38,9 +38,9 @@ const HomeHero = ({ categories = [], stats }) => {
           </div>
 
           {figures.length > 0 && (
-            <dl className="ticks mt-10 grid max-w-md grid-cols-3 px-4 py-3">
+            <dl className="ticks mt-10 inline-grid max-w-md auto-cols-fr grid-flow-col gap-x-4 px-4 py-3">
               {figures.map((figure, index) => (
-                <div key={figure.unit} className={index > 0 ? "border-l border-rule pl-4" : ""}>
+                <div key={figure.unit} className={index > 0 ? "min-w-20 border-l border-rule pl-4" : "min-w-20"}>
                   <dt className="label">{figure.unit}</dt>
                   <dd className="num mt-0.5 text-xl text-ink">{figure.value}</dd>
                 </div>
