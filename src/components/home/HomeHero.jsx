@@ -26,7 +26,7 @@ const HomeHero = ({ categories = [], stats }) => {
               Explore products
               <ArrowRight data-icon="inline-end" />
             </Button>
-            {categories.slice(0, 3).map((category) => (
+            {categories.slice(0, 2).map((category) => (
               <Link
                 key={category.slug}
                 href={`/products?category=${category.slug}`}

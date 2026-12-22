@@ -6,9 +6,13 @@ const MAX_SIZE = 5 * 1024 * 1024;
 
 // Images (profile photos, thumbnails, previews) go to ImgBB through this route, so the key stays on the server
 export const POST = async (request) => {
+  // Signed-in users can upload; guests can upload only from our own register page (same origin)
   const user = await getSessionUser();
-  if (!user) return NextResponse.json({ message: "Please log in to upload images." }, { status: 401 });
-  if (user.isBlocked) return NextResponse.json({ message: "Your account has been blocked." }, { status: 403 });
+  const appOrigin = new URL(process.env.BETTER_AUTH_URL || request.url).origin;
+  if (!user && request.headers.get("origin") !== appOrigin) {
+    return NextResponse.json({ message: "Please log in to upload images." }, { status: 401 });
+  }
+  if (user?.isBlocked) return NextResponse.json({ message: "Your account has been blocked." }, { status: 403 });
   if (!process.env.IMGBB_API_KEY) return NextResponse.json({ message: "Image upload is not configured yet. Paste an image link instead." }, { status: 503 });
 
   const form = await request.formData().catch(() => null);
