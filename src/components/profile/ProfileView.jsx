@@ -19,6 +19,7 @@ import { useApi } from "@/hooks/useApi";
 import { apiFetch } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import { roleLabels } from "@/lib/roles";
+import PublicProfilePanel from "./PublicProfilePanel";
 
 const ProfileForm = ({ profile, onSaved }) => {
   const router = useRouter();
@@ -136,6 +137,7 @@ const ProfileView = () => {
           )}
         </Panel>
       </div>
+      {data?.role === "seller" && <PublicProfilePanel key={data.updatedAt || data._id} sellerId={data._id} />}
     </>
   );
 };
