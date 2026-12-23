@@ -1,3 +1,4 @@
+import Assistant from "@/components/assistant/Assistant";
 import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import { getSessionUser } from "@/lib/session";
@@ -15,6 +16,7 @@ export default async function MainLayout({ children }) {
         {children}
       </main>
       <Footer />
+      <Assistant role={user?.role} />
     </>
   );
 }

@@ -21,3 +21,6 @@ export const SITE = {
   phone: "+880 1721 889990",
   address: "Dhaka, Bangladesh",
 };
+
+// The highest price the server accepts for a product
+export const MAX_PRICE = 1000;

@@ -32,6 +32,7 @@ export const dashboardNav = {
     { href: "/dashboard/seller/earnings", label: "Earnings", icon: Wallet },
     { href: "/dashboard/seller/reviews", label: "Reviews", icon: MessageSquareText },
     { href: "/dashboard/seller/purchases", label: "My purchases", icon: ShoppingBag },
+    { href: "/dashboard/seller/wishlist", label: "Wishlist", icon: Heart },
     { href: "/dashboard/seller/profile", label: "Profile", icon: UserRound },
   ],
   admin: [

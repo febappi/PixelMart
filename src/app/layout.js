@@ -1,6 +1,7 @@
 import { Geologica } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { CartProvider } from "@/components/providers/CartProvider";
+import NavigationEffects from "@/components/providers/NavigationEffects";
 import "./globals.css";
 
 const geologica = Geologica({
@@ -29,7 +30,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${geologica.variable} dark h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <CartProvider>
-          {children}
+          <NavigationEffects>{children}</NavigationEffects>
           <Toaster position="top-center" richColors={false} closeButton />
         </CartProvider>
       </body>

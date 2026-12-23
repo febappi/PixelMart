@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState, useTransition } from "react";
+import { useState, useTransition } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
@@ -38,6 +38,17 @@ const ToggleChip = ({ active, onClick, children, count }) => (
       {children}
     </span>
     {typeof count === "number" && <span className="num text-xs text-steel">{count}</span>}
+  </button>
+);
+
+const CategoryPill = ({ active, onClick, children }) => (
+  <button
+    type="button"
+    aria-pressed={active}
+    onClick={onClick}
+    className={cn("h-10 rounded-full border px-4 text-sm whitespace-nowrap transition-colors", active ? "border-lime bg-lime text-lime-ink" : "border-rule-2 text-ink-2")}
+  >
+    {children}
   </button>
 );
 
@@ -128,11 +139,7 @@ const ExploreFilters = ({ categories = [], result }) => {
   const [open, setOpen] = useState(false);
   const paramsKey = params.toString();
 
-  // Close the mobile sheet once new results arrive
-  useEffect(() => {
-    if (!pending) return undefined;
-    return () => setOpen(false);
-  }, [pending]);
+  const selectedCategories = listParam(params, "category");
 
   // Every change resets to page 1 and keeps the other filters
   const update = (changes, { resetPage = true } = {}) => {
@@ -147,6 +154,9 @@ const ExploreFilters = ({ categories = [], result }) => {
 
   const activeCount = ["category", "fileType", "minPrice", "maxPrice", "rating"].filter((key) => params.get(key)).length;
   const hasAny = activeCount > 0 || params.get("q");
+  const clearAll = () => startTransition(() => router.push(pathname, { scroll: false }));
+  const toggleCategory = (slug) =>
+    update({ category: (selectedCategories.includes(slug) ? selectedCategories.filter((item) => item !== slug) : [...selectedCategories, slug]).join(",") });
 
   return (
     <div className="grid gap-10 lg:grid-cols-[270px_minmax(0,1fr)]">
@@ -159,28 +169,43 @@ const ExploreFilters = ({ categories = [], result }) => {
       <div className="min-w-0">
         <div className="flex flex-col gap-4">
           <SearchBar key={params.get("q") || ""} defaultValue={params.get("q") || ""} size="md" onSearch={(q) => update({ q })} />
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <p className="num text-ink-2" aria-live="polite">
+
+          {/* Phones and tablets: categories one tap away, everything else in the Filters panel */}
+          <div className="snap-row gap-2 lg:hidden" role="group" aria-label="Categories">
+            <CategoryPill active={selectedCategories.length === 0} onClick={() => update({ category: "" })}>All</CategoryPill>
+            {categories.map((category) => (
+              <CategoryPill key={category.slug} active={selectedCategories.includes(category.slug)} onClick={() => toggleCategory(category.slug)}>
+                {category.name}
+              </CategoryPill>
+            ))}
+          </div>
+
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="num order-2 text-center text-ink-2 sm:order-1 sm:text-left" aria-live="polite">
               <span className="text-xl text-ink">{total}</span> product{total === 1 ? "" : "s"} found
               {params.get("q") && <span className="text-steel"> for “{params.get("q")}”</span>}
             </p>
-            <div className="flex items-center gap-2">
+            <div className="order-1 grid grid-cols-2 items-center gap-2 sm:order-2 sm:flex">
               <Sheet open={open} onOpenChange={setOpen}>
-                <SheetTrigger render={<Button variant="outline" className="lg:hidden" />}>
+                <SheetTrigger render={<Button variant="outline" className="rounded-[4px] lg:hidden" />}>
                   <SlidersHorizontal data-icon="inline-start" />
                   Filters{activeCount > 0 && <span className="num text-lime">{activeCount}</span>}
                 </SheetTrigger>
-                <SheetContent side="left" className="w-[320px] overflow-y-auto border-rule bg-paper">
-                  <SheetHeader>
+                <SheetContent side="left" className="w-[min(22rem,90vw)] gap-0 border-rule bg-paper">
+                  <SheetHeader className="border-b border-rule">
                     <SheetTitle>Filters</SheetTitle>
                   </SheetHeader>
-                  <div className="px-4 pb-8">
+                  <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5">
                     <FilterBody key={paramsKey} categories={categories} params={params} update={update} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 border-t border-rule p-4">
+                    <Button variant="outline" disabled={!hasAny} onClick={clearAll}>Clear</Button>
+                    <Button onClick={() => setOpen(false)}>{pending ? "Updating…" : `Show ${total}`}</Button>
                   </div>
                 </SheetContent>
               </Sheet>
               <label htmlFor="sort" className="sr-only">Sort products</label>
-              <NativeSelect id="sort" className="w-52" value={params.get("sort") || "newest"} onChange={(event) => update({ sort: event.target.value === "newest" ? "" : event.target.value })}>
+              <NativeSelect id="sort" className="w-full sm:w-52" value={params.get("sort") || "newest"} onChange={(event) => update({ sort: event.target.value === "newest" ? "" : event.target.value })}>
                 {SORT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>{option.label}</option>
                 ))}
@@ -188,7 +213,7 @@ const ExploreFilters = ({ categories = [], result }) => {
             </div>
           </div>
           {hasAny && (
-            <Button variant="ghost" size="sm" className="self-start" onClick={() => startTransition(() => router.push(pathname, { scroll: false }))}>
+            <Button variant="ghost" size="sm" className="self-center sm:self-start" onClick={clearAll}>
               <X data-icon="inline-start" /> Clear search and filters
             </Button>
           )}
@@ -201,7 +226,7 @@ const ExploreFilters = ({ categories = [], result }) => {
             <EmptyState
               title="No products match"
               text="Try fewer filters, a wider price range or different words."
-              action={hasAny && <Button variant="outline" onClick={() => startTransition(() => router.push(pathname, { scroll: false }))}>Clear filters</Button>}
+              action={hasAny && <Button variant="outline" onClick={clearAll}>Clear filters</Button>}
             />
           ) : (
             <div className="space-y-10">

@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const ProductCard = ({ product, className, priority = false }) => {
   const size = formatFileSize(product.fileSize);
   return (
-    <article className={cn("card-lift ticks group flex h-full flex-col bg-paper-2/60 p-3", className)}>
+    <article className={cn("card-lift spot ticks group flex h-full flex-col bg-paper-2/60 p-3", className)}>
       <Link href={`/products/${product._id}`} className="relative block aspect-[4/3] overflow-hidden rounded-[3px] bg-paper-3" tabIndex={-1} aria-hidden="true">
         <Image
           src={product.thumbnail}

@@ -1,11 +1,11 @@
-import { LogoMark } from "@/components/layout/Logo";
-import ScanLoader from "@/components/shared/ScanLoader";
+import PixelLoader from "@/components/shared/PixelLoader";
 
+// The first loading screen. It fills the window, because the header and footer are not there yet,
+// so the logo sits in the exact middle, the same place as the loader between pages.
 export default function Loading() {
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-5">
-      <LogoMark className="size-12" />
-      <ScanLoader label="Loading" />
+    <div className="fixed inset-0 z-30 flex items-center justify-center bg-paper">
+      <PixelLoader />
     </div>
   );
 }

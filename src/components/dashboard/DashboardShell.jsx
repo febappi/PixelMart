@@ -8,7 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import Logo from "@/components/layout/Logo";
-import { useLogout } from "@/components/layout/Navbar";
+import AccountMenu, { useLogout } from "@/components/layout/AccountMenu";
 import { roleLabels } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import { dashboardNav, isNavActive } from "./nav";
@@ -58,12 +58,13 @@ const ProfileBlock = ({ user }) => (
 );
 
 const SidebarContent = ({ user, pathname, onNavigate, logout }) => (
-  <div className="flex h-full flex-col gap-6">
+  <div className="flex min-h-0 flex-1 flex-col gap-4">
     <ProfileBlock user={user} />
-    <nav aria-label="Dashboard" className="flex-1">
+    {/* On short screens only the links scroll, so Log out below them always stays in view */}
+    <nav aria-label="Dashboard" className="-mr-2 min-h-0 flex-1 overflow-y-auto pr-2 [scrollbar-color:var(--color-rule-2)_transparent] [scrollbar-width:thin]">
       <NavList items={dashboardNav[user.role]} pathname={pathname} onNavigate={onNavigate} />
     </nav>
-    <div className="space-y-1 border-t border-rule pt-4">
+    <div className="shrink-0 space-y-1 border-t border-rule pt-3">
       <Link href="/products" className="flex items-center gap-3 rounded-[4px] px-3 py-2.5 text-ink-2 hover:bg-paper-2 hover:text-ink">
         <ExternalLink className="size-[18px] text-steel" /> Browse marketplace
       </Link>
@@ -85,7 +86,7 @@ const DashboardShell = ({ user, children }) => {
   return (
     <div className="flex min-h-svh">
       <aside className="sticky top-0 hidden h-svh w-[272px] shrink-0 flex-col border-r border-rule bg-paper px-4 py-5 lg:flex">
-        <Logo className="mb-6 px-2" />
+        <Logo className="mb-5 shrink-0 px-2" />
         <SidebarContent user={user} pathname={pathname} logout={logout} />
       </aside>
 
@@ -103,6 +104,7 @@ const DashboardShell = ({ user, children }) => {
             </SheetContent>
           </Sheet>
           <Logo />
+          <span className="ml-auto inline-flex"><AccountMenu user={user} profileHref={`/dashboard/${user.role}/profile`} /></span>
         </header>
         <header className="sticky top-0 z-30 hidden h-16 items-center justify-between gap-6 border-b border-rule bg-paper/90 px-10 backdrop-blur-md lg:flex">
           <p className="truncate text-sm text-steel">
@@ -114,12 +116,7 @@ const DashboardShell = ({ user, children }) => {
                 {link.label}
               </Link>
             ))}
-            <Link href={`/dashboard/${user.role}/profile`} aria-label="Your profile" className="ml-2 rounded-full">
-              <Avatar className="size-9 border border-rule-2">
-                <AvatarImage src={user.image || undefined} alt="" />
-                <AvatarFallback className="bg-paper-3 text-xs">{initialsOf(user.name)}</AvatarFallback>
-              </Avatar>
-            </Link>
+            <span className="ml-2 inline-flex"><AccountMenu user={user} profileHref={`/dashboard/${user.role}/profile`} /></span>
           </nav>
         </header>
         <main id="main" className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">{children}</main>

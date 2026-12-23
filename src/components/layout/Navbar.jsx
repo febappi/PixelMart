@@ -1,20 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
-import { LayoutDashboard, LogOut, Menu, ShoppingBag, UserRound } from "lucide-react";
-import { toast } from "sonner";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { LayoutDashboard, Menu, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useCart } from "@/components/providers/CartProvider";
-import { authClient } from "@/lib/auth-client";
-import { dashboardPaths, roleLabels } from "@/lib/roles";
+import { dashboardPaths } from "@/lib/roles";
 import { cn } from "@/lib/utils";
+import AccountMenu, { useLogout } from "./AccountMenu";
 import Logo from "./Logo";
-import { initialsOf } from "@/lib/format";
 
 const links = [
   { href: "/", label: "Home" },
@@ -24,16 +20,6 @@ const links = [
 ];
 
 const isActive = (pathname, href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
-
-export const useLogout = () => {
-  const router = useRouter();
-  return async () => {
-    await authClient.signOut();
-    toast.success("You are logged out.");
-    router.push("/");
-    router.refresh();
-  };
-};
 
 const Navbar = ({ user }) => {
   const pathname = usePathname();
@@ -83,32 +69,7 @@ const Navbar = ({ user }) => {
                 <LayoutDashboard data-icon="inline-start" />
                 Dashboard
               </Button>
-              <DropdownMenu>
-                <DropdownMenuTrigger className="rounded-full outline-none" aria-label="Account menu">
-                  <Avatar className="size-9 border border-rule-2">
-                    <AvatarImage src={user.image || undefined} alt="" />
-                    <AvatarFallback className="bg-paper-3 text-sm text-ink">{initialsOf(user.name)}</AvatarFallback>
-                  </Avatar>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-60">
-                  <div className="px-2.5 py-2">
-                    <p className="truncate text-[0.95rem] text-ink">{user.name}</p>
-                    <p className="truncate text-sm text-steel">{user.email}</p>
-                    <p className="mt-1 text-xs text-lime">{roleLabels[user.role]}</p>
-                  </div>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem render={<Link href={dashboardHref} />}>
-                    <LayoutDashboard /> Dashboard
-                  </DropdownMenuItem>
-                  <DropdownMenuItem render={<Link href="/profile" />}>
-                    <UserRound /> Profile
-                  </DropdownMenuItem>
-                  <DropdownMenuSeparator />
-                  <DropdownMenuItem onClick={logout}>
-                    <LogOut /> Log out
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
+              <AccountMenu user={user} />
             </>
           ) : (
             <div className="hidden items-center gap-2 sm:flex">

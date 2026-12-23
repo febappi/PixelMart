@@ -24,12 +24,12 @@ This repository is the Next.js frontend. It also runs Better Auth, which signs u
 ## Features
 
 **Everyone**
-- Home page with a search bar, a hero that shows one real product per asset type with its previews, size and price, featured products, a trending sales log, how it works, AI recommendations, why PixelMart, latest reviews, a creators index and an earnings calculator for sellers.
+- Home page with a search bar, a hero that shows one real product per asset type with its previews, size and price, featured products, products by type, a trending sales log, how it works, AI recommendations, why PixelMart, latest reviews, a creators index and an earnings calculator for sellers.
 - Explore page with search, category, price range, rating and file-type filters, five sort orders and pagination. Every filter lives in the URL and is applied by the server, so results can be shared and bookmarked.
 - Product details with a gallery, an "inspection report" (format, file size, sales, rating, dates), seller card, verified-purchase reviews and similar products.
 - Compare up to three products side by side; the better value in each row is marked.
 - Public seller pages, plus About, Contact, Become a Seller, Privacy and Terms pages.
-- Custom 404, error, loading and "access denied" pages.
+- Custom 404, error, loading and "access denied" pages, plus a short loading animation between pages.
 
 **Accounts**
 - Register with name, email, optional photo and a password that needs an uppercase letter, a lowercase letter and at least 6 characters, checked live as you type.
@@ -46,13 +46,14 @@ This repository is the Next.js frontend. It also runs Better Auth, which signs u
 - Apply to sell from the buyer dashboard; an admin approves or rejects with a reason.
 - Add and edit products with a thumbnail, 1 to 6 preview images, tags, price and discount. The product file (ZIP, PDF, EPUB, FIG, PSD, AI, SKETCH, PPTX, KEY, SVG, PNG, TTF, OTF, up to 4 MB) is stored privately.
 - A pricing summary shows the 10% commission and the 90% the seller keeps.
-- Dashboard: overview with charts, my products (archive, restore, delete), sales, earnings by month, reviews and profile. Sellers can also buy other creators' products.
+- Dashboard: overview with charts, my products (archive, restore, delete), sales, earnings by month, reviews, purchases, wishlist and profile. Sellers can also buy other creators' products.
 
 **Admins**
 - Overview with platform totals and charts for revenue, registrations, orders and products by category.
 - Manage users (search, filter, change role, block and unblock), seller applications, products (approve, reject with a reason, archive, delete), orders, payments and reviews (remove with a reason).
 
-**AI recommendations**
+**AI assistant and recommendations**
+- A chat bubble on the public pages finds products in the catalogue and answers questions about buying, downloads, refunds and selling. The conversation stays in the browser tab.
 - "Not sure what you need?" on the home page: describe what you need and Google Gemini picks matching products and says why. If the AI is unavailable, it shows keyword matches instead.
 
 **Optional features**

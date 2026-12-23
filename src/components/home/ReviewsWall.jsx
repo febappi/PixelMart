@@ -1,17 +1,20 @@
 import Link from "next/link";
-import { BadgeCheck } from "lucide-react";
+import { BadgeCheck, Quote } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import Reveal from "@/components/shared/Reveal";
+import SnapCarousel from "@/components/shared/SnapCarousel";
 import { Stars } from "@/components/shared/Stars";
 import { formatDate, initialsOf } from "@/lib/format";
 
-// Real reviews from verified buyers, each tied to its product
+// Real reviews from verified buyers, each tied to its product. One swipeable row on every screen.
 const ReviewsWall = ({ reviews = [] }) => (
-  <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-    {reviews.map((review, index) => (
-      <Reveal as="li" key={review._id} delay={index * 0.05} className="ticks flex h-full flex-col bg-paper-2/60 p-6">
-        <Stars value={review.rating} />
-        <p className="mt-4 flex-1 text-ink">{review.comment}</p>
+  <SnapCarousel label="Customer reviews">
+    {reviews.map((review) => (
+      <article key={review._id} className="spot ticks flex h-full flex-col bg-paper p-6 md:p-7">
+        <div className="flex items-start justify-between gap-4">
+          <Quote className="size-8 fill-lime text-lime" aria-hidden="true" />
+          <Stars value={review.rating} />
+        </div>
+        <p className="mt-5 flex-1 text-lg leading-relaxed text-ink">{review.comment}</p>
         <div className="mt-6 flex items-center gap-3 border-t border-rule pt-4">
           <Avatar className="size-9">
             <AvatarImage src={review.buyerImage || undefined} alt="" />
@@ -31,9 +34,9 @@ const ReviewsWall = ({ reviews = [] }) => (
             </p>
           </div>
         </div>
-      </Reveal>
+      </article>
     ))}
-  </ul>
+  </SnapCarousel>
 );
 
 export default ReviewsWall;

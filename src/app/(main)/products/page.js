@@ -19,10 +19,10 @@ export default async function ExplorePage({ searchParams }) {
   ]);
 
   return (
-    <div className="shell py-12 md:py-16">
-      <header className="mb-10 max-w-2xl">
+    <div className="shell py-10 md:py-16">
+      <header className="mx-auto mb-8 max-w-2xl text-center lg:mx-0 lg:mb-10 lg:text-left">
         <h1 className="text-[clamp(2.2rem,1.6rem+2.4vw,3.4rem)]">Explore products</h1>
-        <p className="section-lead mt-3">Every listing here has been approved by our team. Combine search, filters and sorting to narrow it down.</p>
+        <p className="section-lead mx-auto mt-3 lg:mx-0">Every listing here has been approved by our team. Combine search, filters and sorting to narrow it down.</p>
       </header>
       <ExploreFilters categories={categories || []} result={result} />
     </div>

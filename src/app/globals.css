@@ -253,6 +253,46 @@
     background: var(--color-lime);
   }
 
+  /* A soft light that follows the pointer across a card (position set in NavigationEffects) */
+  .spot {
+    background-image: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in oklch, var(--color-lime) 9%, transparent), transparent 70%);
+    background-size: 0 0;
+    background-repeat: no-repeat;
+  }
+  @media (hover: hover) {
+    .spot:hover {
+      background-size: 100% 100%;
+    }
+  }
+
+  /* A row of cards that swipes sideways and stops on each card. It bleeds to the screen edge on phones. */
+  .snap-row {
+    position: relative;
+    display: flex;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: calc(clamp(1rem, 4vw, 2rem) * -1);
+    padding-inline: clamp(1rem, 4vw, 2rem);
+    scroll-padding-inline: clamp(1rem, 4vw, 2rem);
+  }
+  .snap-row::-webkit-scrollbar {
+    display: none;
+  }
+  .snap-row > * {
+    flex-shrink: 0;
+    scroll-snap-align: start;
+  }
+
+  /* The hero's pixel grid, fading out towards the edges */
+  .pixel-grid {
+    background-image: linear-gradient(var(--color-rule) 1px, transparent 1px), linear-gradient(90deg, var(--color-rule) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(ellipse 75% 70% at 60% 40%, rgb(0 0 0 / 0.55), transparent);
+    mask-image: radial-gradient(ellipse 75% 70% at 60% 40%, rgb(0 0 0 / 0.55), transparent);
+  }
+
   .card-lift {
     transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
   }
@@ -280,9 +320,77 @@
   }
 }
 
-/* Hero previews: one pixel of the cover clearing */
+/* Everything that can be clicked shows the hand. Outside the layers, so component styles cannot undo it. */
+a[href],
+button,
+summary,
+select,
+[role="button"],
+[role="menuitem"],
+[role="option"],
+[role="tab"],
+[role="switch"],
+[role="checkbox"],
+[role="radio"],
+input:is([type="checkbox"], [type="radio"], [type="range"], [type="file"], [type="submit"]),
+label:has(input:is([type="checkbox"], [type="radio"], [type="file"])) {
+  cursor: pointer;
+}
+:is(button, select, input):disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* An image that did not load shows its empty frame, not a broken icon */
+img[data-failed] {
+  visibility: hidden;
+}
+
+/* One pixel of a cover appearing or clearing */
+@keyframes pixel-fill {
+  from { opacity: 0; }
+}
 @keyframes pixel-clear {
   to { opacity: 0; }
+}
+
+/* The logo's P lighting up pixel by pixel while something loads */
+@keyframes pixel-blink {
+  0%, 100% { opacity: 0.15; }
+  35%, 65% { opacity: 1; }
+}
+@keyframes bag-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+/* The bar at the top of the page while the next page loads */
+@keyframes nav-progress {
+  0% { transform: scaleX(0); }
+  30% { transform: scaleX(0.45); }
+  100% { transform: scaleX(0.92); }
+}
+
+/* Time left before the hero moves to the next product */
+@keyframes fill-x {
+  from { transform: scaleX(0); }
+}
+
+/* A new page rising into place */
+@keyframes page-enter {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+/* Headline words rising one after the other */
+@keyframes word-in {
+  from { opacity: 0; transform: translateY(0.35em); }
+}
+
+/* A file travelling along the four steps */
+@keyframes travel {
+  0% { left: 0; opacity: 0; }
+  8%, 92% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
 }
 
 @keyframes scan {

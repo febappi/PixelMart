@@ -11,6 +11,7 @@ import { useCompare } from "@/hooks/useCompare";
 import { apiFetch } from "@/lib/api";
 import { downloadProduct } from "@/lib/download";
 import { formatMoneyExact } from "@/lib/format";
+import { dashboardPaths } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 
 // Buy Now, Add to Cart, wishlist and compare, with the order summary for this product.
@@ -62,7 +63,7 @@ const PurchasePanel = ({ product, user }) => {
     try {
       const data = await apiFetch(`/users/me/wishlist/${product._id}`, { method: saved ? "DELETE" : "POST", auth: true });
       setSaved(!saved);
-      toast.success(data.message);
+      toast.success(data.message, saved ? undefined : { action: { label: "View wishlist", onClick: () => router.push(`${dashboardPaths[user.role]}/wishlist`) } });
     } catch (error) {
       toast.error(error.message);
     } finally {
