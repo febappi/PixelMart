@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Reveal from "@/components/shared/Reveal";
+import VerifiedBadge from "@/components/shared/VerifiedBadge";
 import { initialsOf } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -24,7 +25,7 @@ const CreatorsIndex = ({ creators = [], products = [] }) => {
                   <AvatarImage src={creator.image || undefined} alt="" className="rounded-full" />
                   <AvatarFallback className="bg-paper-3 text-2xl">{initialsOf(creator.name)}</AvatarFallback>
                 </Avatar>
-                <h3 className="mt-5 text-2xl">{creator.name}</h3>
+                <h3 className="mt-5 text-2xl">{creator.name} {creator.isVerified && <VerifiedBadge />}</h3>
                 {creator.bio && <p className="mt-2 line-clamp-2 text-ink-2">{creator.bio}</p>}
                 <dl className="mt-5 grid w-full max-w-xs grid-cols-2 border-y border-rule py-3">
                   <div>

@@ -272,7 +272,7 @@ const ProductForm = ({ categories = [], product }) => {
         <div className="rounded-[4px] border border-rule p-5">
           <p className="text-sm text-ink-2">
             {editing
-              ? "Changing the name, category, descriptions, images, price or file sends the product back to an admin for review."
+              ? "Changing the name, category, descriptions, images, price or file sends the product back to an admin for review. Past buyers keep the current file until the new one is approved."
               : "New products are saved as pending. They appear in the marketplace after an admin approves them."}
           </p>
           {error && <p className="mt-3 text-sm text-danger" role="alert">{error}</p>}

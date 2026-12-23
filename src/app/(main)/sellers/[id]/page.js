@@ -3,6 +3,7 @@ import { ExternalLink } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import ProductCard from "@/components/products/ProductCard";
 import EmptyState from "@/components/shared/EmptyState";
+import VerifiedBadge from "@/components/shared/VerifiedBadge";
 import { formatDate, initialsOf } from "@/lib/format";
 import { publicFetch } from "@/lib/server-api";
 
@@ -29,7 +30,9 @@ export default async function SellerProfilePage({ params }) {
           <AvatarFallback className="bg-paper-3 text-2xl">{initialsOf(name)}</AvatarFallback>
         </Avatar>
         <div className="min-w-0">
-          <h1 className="text-[clamp(2rem,1.6rem+1.6vw,2.8rem)]">{name}</h1>
+          <h1 className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[clamp(2rem,1.6rem+1.6vw,2.8rem)]">
+            {name} {seller.isVerified && <VerifiedBadge withLabel className="tracking-normal" />}
+          </h1>
           {seller.storeName && seller.storeName !== seller.name && <p className="text-ink-2">by {seller.name}</p>}
           {seller.bio && <p className="mt-3 max-w-2xl text-ink-2">{seller.bio}</p>}
           <p className="mt-3 flex flex-wrap items-center gap-4 text-sm text-steel">

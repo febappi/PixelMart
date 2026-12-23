@@ -6,6 +6,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import Panel from "@/components/dashboard/Panel";
 import ProductCard from "@/components/products/ProductCard";
 import EmptyState from "@/components/shared/EmptyState";
+import VerifiedBadge from "@/components/shared/VerifiedBadge";
 import { useApi } from "@/hooks/useApi";
 import { initialsOf } from "@/lib/format";
 
@@ -29,7 +30,7 @@ const PublicProfilePanel = ({ sellerId }) => {
                 <AvatarFallback className="bg-paper-3 text-lg">{initialsOf(name)}</AvatarFallback>
               </Avatar>
               <div className="min-w-0">
-                <p className="text-xl text-ink">{name}</p>
+                <p className="text-xl text-ink">{name} {data.seller.isVerified && <VerifiedBadge />}</p>
                 <p className="max-w-xl text-sm text-ink-2">{data.seller.bio || "Add a bio above to introduce yourself to buyers."}</p>
               </div>
             </div>

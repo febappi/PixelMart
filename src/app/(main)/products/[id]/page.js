@@ -9,6 +9,7 @@ import PurchasePanel from "@/components/product/PurchasePanel";
 import ProductCard from "@/components/products/ProductCard";
 import { Rating } from "@/components/shared/Stars";
 import StatusBadge from "@/components/shared/StatusBadge";
+import VerifiedBadge from "@/components/shared/VerifiedBadge";
 import { formatDate, initialsOf } from "@/lib/format";
 import { getSessionUser } from "@/lib/session";
 import { publicFetch, serverFetch } from "@/lib/server-api";
@@ -51,7 +52,7 @@ export default async function ProductDetailsPage({ params }) {
         <div className="shell mb-6">
           <div className="flex flex-wrap items-center gap-3 rounded-[4px] border border-warn/40 bg-warn/5 px-4 py-3 text-sm text-ink-2">
             <StatusBadge status={product.status} />
-            Only you and admins can see this page until the product is approved.
+            {product.status === "archived" ? "This product is archived, so buyers cannot find it." : "Only you and admins can see this page until the product is approved."}
             {product.rejectionReason && <span className="text-danger">Reason: {product.rejectionReason}</span>}
           </div>
         </div>
@@ -82,7 +83,7 @@ export default async function ProductDetailsPage({ params }) {
             </Avatar>
             <div className="min-w-0">
               <p className="text-sm text-steel">Sold by</p>
-              <p className="truncate text-ink">{product.sellerName}</p>
+              <p className="flex items-center gap-1.5 text-ink"><span className="truncate">{product.sellerName}</span>{product.sellerVerified && <VerifiedBadge />}</p>
             </div>
             <span className="ml-auto text-sm text-lime">View profile</span>
           </Link>

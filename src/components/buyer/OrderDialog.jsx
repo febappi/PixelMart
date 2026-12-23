@@ -2,14 +2,40 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import { RefreshCw } from "lucide-react";
+import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import StatusBadge from "@/components/shared/StatusBadge";
+import { apiFetch } from "@/lib/api";
 import { formatDate, formatDateTime, formatMoneyExact, orderNumber } from "@/lib/format";
 import DownloadButton from "./DownloadButton";
 
+// Admins cannot mark an order paid. This asks Stripe, for buyers who say they paid but see no download.
+const RecheckPayment = ({ orderId, onChecked }) => {
+  const [busy, setBusy] = useState(false);
+  const check = async () => {
+    setBusy(true);
+    try {
+      toast((await apiFetch(`/orders/${orderId}/recheck`, { method: "POST", auth: true })).message);
+      onChecked?.();
+    } catch (error) {
+      toast.error(error.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-rule p-4 text-sm">
+      <p className="text-ink-2">Buyer says they paid? Stripe has the answer.</p>
+      <Button size="sm" variant="outline" onClick={check} disabled={busy}>{busy ? "Asking Stripe…" : "Check with Stripe"}</Button>
+    </div>
+  );
+};
+
 // Order details: items, price breakdown, payment, and downloads once paid
-const OrderDialog = ({ order, open, onOpenChange, onDownloaded, admin = false }) => {
+const OrderDialog = ({ order, open, onOpenChange, onDownloaded, onChecked, admin = false }) => {
   if (!order) return null;
   const paid = order.paymentStatus === "paid";
   return (
@@ -49,7 +75,7 @@ const OrderDialog = ({ order, open, onOpenChange, onDownloaded, admin = false })
                   </p>
                 )}
               </div>
-              <span className="num text-ink">{formatMoneyExact(item.price)}</span>
+              <span className="num text-ink">{formatMoneyExact(item.listPrice ?? item.price)}</span>
               {paid && !admin && <DownloadButton productId={item.productId} onDone={onDownloaded} />}
             </li>
           ))}
@@ -58,8 +84,11 @@ const OrderDialog = ({ order, open, onOpenChange, onDownloaded, admin = false })
         <dl className="ml-auto w-full max-w-xs space-y-2">
           <div className="flex justify-between"><dt className="text-ink-2">Subtotal</dt><dd className="num">{formatMoneyExact(order.subtotal)}</dd></div>
           {order.discount > 0 && <div className="flex justify-between"><dt className="text-ink-2">Discount</dt><dd className="num text-lime">−{formatMoneyExact(order.discount)}</dd></div>}
+          {order.coupon && <div className="flex justify-between"><dt className="text-ink-2">Coupon <span className="num">{order.coupon.code}</span></dt><dd className="num text-lime">−{formatMoneyExact(order.coupon.amount)}</dd></div>}
           <div className="flex justify-between border-t border-rule pt-2"><dt>Total</dt><dd className="num text-lg">{formatMoneyExact(order.total)}</dd></div>
         </dl>
+
+        {admin && !paid && <RecheckPayment orderId={order._id} onChecked={onChecked} />}
 
         {order.payment && (
           <div className="rounded-[4px] border border-rule p-4 text-sm">

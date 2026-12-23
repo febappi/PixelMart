@@ -61,7 +61,7 @@ const AdminOrdersView = () => {
           {data && <Pagination page={data.page} totalPages={data.totalPages} total={data.total} limit={data.limit} onPageChange={(page) => setQuery({ ...query, page })} label="orders" />}
         </div>
       )}
-      <OrderDialog order={selected} open={Boolean(selected)} onOpenChange={(value) => !value && setSelected(null)} admin />
+      <OrderDialog order={selected} open={Boolean(selected)} onOpenChange={(value) => !value && setSelected(null)} onChecked={() => { reload(); open(selected); }} admin />
     </>
   );
 };

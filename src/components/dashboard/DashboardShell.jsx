@@ -9,6 +9,9 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import Logo from "@/components/layout/Logo";
 import AccountMenu, { useLogout } from "@/components/layout/AccountMenu";
+import InboxBell from "@/components/layout/InboxBell";
+import QuickSearch from "@/components/layout/QuickSearch";
+import { useInbox } from "@/hooks/useInbox";
 import { roleLabels } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import { dashboardNav, isNavActive } from "./nav";
@@ -19,7 +22,7 @@ const siteLinks = [
   { href: "/products", label: "Explore products" },
 ];
 
-const NavList = ({ items, pathname, onNavigate }) => (
+const NavList = ({ items, badges, pathname, onNavigate }) => (
   <ul className="space-y-1">
     {items.map((item) => {
       const active = isNavActive(pathname, item);
@@ -36,6 +39,11 @@ const NavList = ({ items, pathname, onNavigate }) => (
           >
             <item.icon className={cn("size-[18px]", active ? "text-lime" : "text-steel")} aria-hidden="true" />
             {item.label}
+            {badges[item.href] > 0 && (
+              <span className="num ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-lime px-1.5 text-[0.7rem] text-lime-ink">
+                {badges[item.href]}<span className="sr-only"> need attention</span>
+              </span>
+            )}
           </Link>
         </li>
       );
@@ -57,12 +65,12 @@ const ProfileBlock = ({ user }) => (
   </div>
 );
 
-const SidebarContent = ({ user, pathname, onNavigate, logout }) => (
+const SidebarContent = ({ user, badges, pathname, onNavigate, logout }) => (
   <div className="flex min-h-0 flex-1 flex-col gap-4">
     <ProfileBlock user={user} />
     {/* On short screens only the links scroll, so Log out below them always stays in view */}
     <nav aria-label="Dashboard" className="-mr-2 min-h-0 flex-1 overflow-y-auto pr-2 [scrollbar-color:var(--color-rule-2)_transparent] [scrollbar-width:thin]">
-      <NavList items={dashboardNav[user.role]} pathname={pathname} onNavigate={onNavigate} />
+      <NavList items={dashboardNav[user.role]} badges={badges} pathname={pathname} onNavigate={onNavigate} />
     </nav>
     <div className="shrink-0 space-y-1 border-t border-rule pt-3">
       <Link href="/products" className="flex items-center gap-3 rounded-[4px] px-3 py-2.5 text-ink-2 hover:bg-paper-2 hover:text-ink">
@@ -81,13 +89,14 @@ const DashboardShell = ({ user, children }) => {
   const pathname = usePathname();
   const logout = useLogout();
   const [open, setOpen] = useState(false);
+  const inbox = useInbox();
   const current = dashboardNav[user.role].find((item) => isNavActive(pathname, item));
 
   return (
     <div className="flex min-h-svh">
       <aside className="sticky top-0 hidden h-svh w-[272px] shrink-0 flex-col border-r border-rule bg-paper px-4 py-5 lg:flex">
         <Logo className="mb-5 shrink-0 px-2" />
-        <SidebarContent user={user} pathname={pathname} logout={logout} />
+        <SidebarContent user={user} badges={inbox.badges} pathname={pathname} logout={logout} />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -100,11 +109,11 @@ const DashboardShell = ({ user, children }) => {
               <SheetHeader className="p-0 pb-4">
                 <SheetTitle><Logo /></SheetTitle>
               </SheetHeader>
-              <SidebarContent user={user} pathname={pathname} onNavigate={() => setOpen(false)} logout={logout} />
+              <SidebarContent user={user} badges={inbox.badges} pathname={pathname} onNavigate={() => setOpen(false)} logout={logout} />
             </SheetContent>
           </Sheet>
           <Logo />
-          <span className="ml-auto inline-flex"><AccountMenu user={user} profileHref={`/dashboard/${user.role}/profile`} /></span>
+          <span className="ml-auto inline-flex items-center gap-1"><QuickSearch role={user.role} /><InboxBell inbox={inbox} /><AccountMenu user={user} profileHref={`/dashboard/${user.role}/profile`} /></span>
         </header>
         <header className="sticky top-0 z-30 hidden h-16 items-center justify-between gap-6 border-b border-rule bg-paper/90 px-10 backdrop-blur-md lg:flex">
           <p className="truncate text-sm text-steel">
@@ -116,7 +125,7 @@ const DashboardShell = ({ user, children }) => {
                 {link.label}
               </Link>
             ))}
-            <span className="ml-2 inline-flex"><AccountMenu user={user} profileHref={`/dashboard/${user.role}/profile`} /></span>
+            <span className="ml-2 inline-flex items-center gap-2"><QuickSearch role={user.role} /><InboxBell inbox={inbox} /><AccountMenu user={user} profileHref={`/dashboard/${user.role}/profile`} /></span>
           </nav>
         </header>
         <main id="main" className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">{children}</main>

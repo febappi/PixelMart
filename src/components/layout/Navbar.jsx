@@ -7,10 +7,13 @@ import { LayoutDashboard, Menu, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useCart } from "@/components/providers/CartProvider";
+import { useInbox } from "@/hooks/useInbox";
 import { dashboardPaths } from "@/lib/roles";
 import { cn } from "@/lib/utils";
 import AccountMenu, { useLogout } from "./AccountMenu";
+import InboxBell from "./InboxBell";
 import Logo from "./Logo";
+import QuickSearch from "./QuickSearch";
 
 const links = [
   { href: "/", label: "Home" },
@@ -26,11 +29,12 @@ const Navbar = ({ user }) => {
   const { count } = useCart();
   const logout = useLogout();
   const [open, setOpen] = useState(false);
+  const inbox = useInbox(Boolean(user));
   const dashboardHref = user ? dashboardPaths[user.role] : "/login";
 
   return (
     <header className="sticky top-0 z-40 border-b border-rule bg-paper/90 backdrop-blur-md">
-      <nav className="shell flex h-16 items-center gap-6" aria-label="Main">
+      <nav className="shell flex h-16 items-center gap-2 lg:gap-6" aria-label="Main">
         <Logo />
 
         <ul className="ml-4 hidden items-center gap-1 lg:flex">
@@ -49,10 +53,11 @@ const Navbar = ({ user }) => {
           ))}
         </ul>
 
-        <div className="ml-auto flex items-center gap-2">
+        <div className="ml-auto flex items-center gap-0.5 sm:gap-2">
+          <QuickSearch role={user?.role} className="max-sm:size-9 max-[359px]:hidden" />
           <Link
             href="/cart"
-            className="relative inline-flex size-10 items-center justify-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
+            className="relative inline-flex size-9 items-center sm:size-10 justify-center rounded-full text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink"
             aria-label={`Cart, ${count} item${count === 1 ? "" : "s"}`}
           >
             <ShoppingBag className="size-5" />
@@ -65,6 +70,7 @@ const Navbar = ({ user }) => {
 
           {user ? (
             <>
+              <InboxBell inbox={inbox} />
               <Button render={<Link href={dashboardHref} />} variant="outline" className="hidden sm:inline-flex">
                 <LayoutDashboard data-icon="inline-start" />
                 Dashboard

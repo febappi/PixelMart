@@ -27,6 +27,7 @@ This repository is the Next.js frontend. It also runs Better Auth, which signs u
 - Home page with a search bar, a hero that shows one real product per asset type with its previews, size and price, featured products, products by type, a trending sales log, how it works, AI recommendations, why PixelMart, latest reviews, a creators index and an earnings calculator for sellers.
 - Explore page with search, category, price range, rating and file-type filters, five sort orders and pagination. Every filter lives in the URL and is applied by the server, so results can be shared and bookmarked.
 - Product details with a gallery, an "inspection report" (format, file size, sales, rating, dates), seller card, verified-purchase reviews and similar products.
+- Quick search on every page (`Ctrl K` or `/`): products as you type, plus every page the user can open.
 - Compare up to three products side by side; the better value in each row is marked.
 - Public seller pages, plus About, Contact, Become a Seller, Privacy and Terms pages.
 - Custom 404, error, loading and "access denied" pages, plus a short loading animation between pages.
@@ -39,25 +40,33 @@ This repository is the Next.js frontend. It also runs Better Auth, which signs u
 
 **Buyers**
 - Cart and checkout. The server prices the order from the database and opens Stripe Checkout; the browser never decides the price.
+- Coupon codes at checkout. If a product in the cart can no longer be bought, checkout names it and offers to remove it and continue.
 - Payment success, failed and cancelled pages. The success page asks the server to confirm the payment with Stripe before anything unlocks.
 - Dashboard: overview, purchases with order details and downloads, wishlist, reviews (write, edit, delete), seller application and profile.
+
+**Buyers, sellers and admins**
+- A notification bell: product updates, sales, reviews and admin decisions. Admins see what is waiting for review, also as counts in the menu.
 
 **Sellers**
 - Apply to sell from the buyer dashboard; an admin approves or rejects with a reason.
 - Add and edit products with a thumbnail, 1 to 6 preview images, tags, price and discount. The product file (ZIP, PDF, EPUB, FIG, PSD, AI, SKETCH, PPTX, KEY, SVG, PNG, TTF, OTF, up to 4 MB) is stored privately.
+- When a seller replaces a file, past buyers keep the approved one until an admin approves the new one.
+- Ask for the verified seller badge from the profile page.
 - A pricing summary shows the 10% commission and the 90% the seller keeps.
 - Dashboard: overview with charts, my products (archive, restore, delete), sales, earnings by month, reviews, purchases, wishlist and profile. Sellers can also buy other creators' products.
 
 **Admins**
 - Overview with platform totals and charts for revenue, registrations, orders and products by category.
-- Manage users (search, filter, change role, block and unblock), seller applications, products (approve, reject with a reason, archive, delete), orders, payments and reviews (remove with a reason).
+- Manage users (search, filter, change role, block and unblock), seller applications, products (approve, reject with a reason, archive, delete, inspect the file), orders, payments and reviews (remove with a reason).
+- Create coupons and see what each one has sold. Review seller verification requests.
+- Orders cannot be marked paid by hand. "Check with Stripe" asks Stripe again and Stripe's answer decides.
 
 **AI assistant and recommendations**
 - A chat bubble on the public pages finds products in the catalogue and answers questions about buying, downloads, refunds and selling. The conversation stays in the browser tab.
 - "Not sure what you need?" on the home page: describe what you need and Google Gemini picks matching products and says why. If the AI is unavailable, it shows keyword matches instead.
 
 **Optional features**
-- Wishlist, product comparison and product update notes shown to past buyers.
+- Wishlist, product comparison, coupons, seller verification with a badge, and update notices for past buyers.
 - Earnings calculator for sellers.
 
 ## Pages
@@ -154,7 +163,7 @@ src/
     dashboard/     buyer, seller and admin dashboards (role-guarded layouts)
     api/           Better Auth handler and the image upload route
   components/      UI grouped by feature (home, products, explore, buyer, seller, admin, ...)
-  hooks/           useApi, useCompare
+  hooks/           useApi, useCompare, useInbox
   lib/             auth, session, API helpers, formatting, constants
   proxy.js         redirects signed-out visitors away from protected pages
 scripts/create-admin.mjs

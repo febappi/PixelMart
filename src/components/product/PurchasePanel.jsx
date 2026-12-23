@@ -125,7 +125,12 @@ const PurchasePanel = ({ product, user }) => {
             <p className="text-center text-sm text-steel">This is your product, so you cannot buy or review it.</p>
           </>
         ) : isAdmin ? (
-          <p className="text-center text-sm text-steel">Admins manage products and cannot buy them.</p>
+          <>
+            <Button size="lg" variant="outline" onClick={download} disabled={busy === "download"}>
+              <Download data-icon="inline-start" /> {busy === "download" ? "Preparing download…" : "Inspect the file"}
+            </Button>
+            <p className="text-center text-sm text-steel">Admins manage products and cannot buy them.</p>
+          </>
         ) : canBuy ? (
           <>
             <Button size="lg" onClick={buyNow}>Buy now</Button>

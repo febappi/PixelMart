@@ -3,10 +3,11 @@ import { getAuthHeaders } from "./auth-client";
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000").replace(/\/$/, "");
 
 export class ApiError extends Error {
-  constructor(message, status, code) {
+  constructor(message, status, data = {}) {
     super(message);
     this.status = status;
-    this.code = code;
+    this.code = data.code;
+    this.data = data;
   }
 }
 
@@ -29,7 +30,7 @@ export const apiFetch = async (endpoint, { auth = false, body, headers, ...optio
     throw new ApiError("Could not reach the server. Please check your connection.", 0);
   }
   const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new ApiError(data.message || "Something went wrong. Please try again.", res.status, data.code);
+  if (!res.ok) throw new ApiError(data.message || "Something went wrong. Please try again.", res.status, data);
   return data;
 };
 

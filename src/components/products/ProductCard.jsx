@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import Price from "@/components/shared/Price";
 import { Rating } from "@/components/shared/Stars";
+import VerifiedBadge from "@/components/shared/VerifiedBadge";
 import { formatFileSize } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -33,8 +34,9 @@ const ProductCard = ({ product, className, priority = false }) => {
             {product.name}
           </Link>
         </h3>
-        <p className="mt-2 truncate text-sm text-steel">
-          by <span className="text-ink-2">{product.sellerName}</span>
+        <p className="mt-2 flex items-center gap-1 text-sm text-steel">
+          <span className="truncate">by <span className="text-ink-2">{product.sellerName}</span></span>
+          {product.sellerVerified && <VerifiedBadge />}
         </p>
 
         <dl className="mt-4 grid grid-cols-3 border-y border-rule py-2.5 text-sm">

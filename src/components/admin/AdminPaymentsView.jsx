@@ -30,12 +30,12 @@ const AdminPaymentsView = () => {
 
   return (
     <>
-      <PageHeader title="Payments" description="Payments confirmed by the server with Stripe. Card details never reach PixelMart." />
+      <PageHeader title="Payments" description="Payments the server checked with Stripe, including failed ones. Card details never reach PixelMart." />
       <TableToolbar
         search={query.q}
         onSearch={(q) => setQuery({ ...query, q, page: 1 })}
         placeholder="Search by transaction ID"
-        filters={[{ label: "Status", value: query.status, onChange: (status) => setQuery({ ...query, status, page: 1 }), options: [{ value: "", label: "Any status" }, { value: "succeeded", label: "Succeeded" }, { value: "failed", label: "Failed" }, { value: "refunded", label: "Refunded" }] }]}
+        filters={[{ label: "Status", value: query.status, onChange: (status) => setQuery({ ...query, status, page: 1 }), options: [{ value: "", label: "Any status" }, { value: "succeeded", label: "Succeeded" }, { value: "failed", label: "Failed" }] }]}
       />
       {error ? (
         <EmptyState title="Payments could not be loaded" text={error.message} action={<Button variant="outline" onClick={reload}>Try again</Button>} />

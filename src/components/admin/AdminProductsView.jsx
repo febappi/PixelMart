@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { Archive, Check, Eye, FileBox, MoreHorizontal, Trash2, X } from "lucide-react";
+import { Archive, Check, Download, Eye, FileBox, MoreHorizontal, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -18,6 +18,7 @@ import Price from "@/components/shared/Price";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { useApi } from "@/hooks/useApi";
 import { apiFetch } from "@/lib/api";
+import { downloadProduct } from "@/lib/download";
 import { formatDate } from "@/lib/format";
 import { toQuery } from "@/lib/query";
 import ReasonDialog from "./ReasonDialog";
@@ -34,14 +35,27 @@ const AdminProductsView = () => {
   const setStatus = async (product, status, reason) => {
     setBusy(true);
     try {
-      const result = await apiFetch(`/products/${product._id}/status`, { method: "PATCH", auth: true, body: { status, reason } });
+      const result = await apiFetch(`/products/${product._id}/status`, { method: "PATCH", auth: true, body: { status, reason, version: product.updatedAt } });
       toast.success(result.message);
       setRejecting(null);
       reload();
     } catch (requestError) {
       toast.error(requestError.message);
+      // The seller changed it meanwhile, so show the new version
+      if (requestError.status === 409) {
+        setRejecting(null);
+        reload();
+      }
     } finally {
       setBusy(false);
+    }
+  };
+
+  const inspect = async (product) => {
+    try {
+      await downloadProduct(product._id);
+    } catch (requestError) {
+      toast.error(requestError.message);
     }
   };
 
@@ -84,6 +98,8 @@ const AdminProductsView = () => {
       render: (product) => (
         <div className="max-w-[200px]">
           <StatusBadge status={product.status} />
+          {product.status === "pending" && product.releasedFileKey && <p className="mt-1 text-xs text-steel">Update to a product with buyers or past approval</p>}
+          {product.status === "approved" && product.isHidden && <p className="mt-1 text-xs text-warn">Hidden: seller is not active</p>}
           {product.rejectionReason && <p className="mt-1 text-xs text-danger">{product.rejectionReason}</p>}
         </div>
       ),
@@ -106,6 +122,7 @@ const AdminProductsView = () => {
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               <DropdownMenuItem render={<Link href={`/products/${product._id}`} />}><Eye /> View</DropdownMenuItem>
+              <DropdownMenuItem onClick={() => inspect(product)}><Download /> Inspect file</DropdownMenuItem>
               {product.status !== "approved" && <DropdownMenuItem onClick={() => setStatus(product, "approved")}><Check /> Approve</DropdownMenuItem>}
               {product.status !== "rejected" && <DropdownMenuItem onClick={() => setRejecting(product)}><X /> Reject</DropdownMenuItem>}
               {product.status !== "archived" && <DropdownMenuItem onClick={() => setStatus(product, "archived")}><Archive /> Archive</DropdownMenuItem>}
