@@ -57,7 +57,7 @@ const OrderDialog = ({ order, open, onOpenChange, onDownloaded, admin = false })
 
         <dl className="ml-auto w-full max-w-xs space-y-2">
           <div className="flex justify-between"><dt className="text-ink-2">Subtotal</dt><dd className="num">{formatMoneyExact(order.subtotal)}</dd></div>
-          <div className="flex justify-between"><dt className="text-ink-2">Discount</dt><dd className="num text-lime">−{formatMoneyExact(order.discount)}</dd></div>
+          {order.discount > 0 && <div className="flex justify-between"><dt className="text-ink-2">Discount</dt><dd className="num text-lime">−{formatMoneyExact(order.discount)}</dd></div>}
           <div className="flex justify-between border-t border-rule pt-2"><dt>Total</dt><dd className="num text-lg">{formatMoneyExact(order.total)}</dd></div>
         </dl>
 

@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import PaymentSuccess from "@/components/checkout/PaymentSuccess";
 
-export const metadata = { title: "Payment confirmed" };
+export const metadata = { title: "Payment status" };
 
 export default function PaymentSuccessPage() {
   return (

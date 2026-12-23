@@ -107,7 +107,7 @@ const CheckoutView = ({ user }) => {
         ) : (
           <dl className="mt-5 space-y-2.5">
             <div className="flex justify-between"><dt className="text-ink-2">Subtotal</dt><dd className="num">{formatMoneyExact(data.subtotal)}</dd></div>
-            <div className="flex justify-between"><dt className="text-ink-2">Discount</dt><dd className="num text-lime">−{formatMoneyExact(data.discount)}</dd></div>
+            {data.discount > 0 && <div className="flex justify-between"><dt className="text-ink-2">Discount</dt><dd className="num text-lime">−{formatMoneyExact(data.discount)}</dd></div>}
             <div className="flex justify-between border-t border-rule-2 pt-3"><dt>Final amount</dt><dd className="num text-[2rem] leading-none font-extralight">{formatMoneyExact(data.total)}</dd></div>
           </dl>
         )}

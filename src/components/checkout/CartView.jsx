@@ -48,7 +48,7 @@ const CartView = () => {
         <dl className="mt-5 space-y-2.5">
           <div className="flex justify-between"><dt className="text-ink-2">Items</dt><dd className="num">{items.length}</dd></div>
           <div className="flex justify-between"><dt className="text-ink-2">Subtotal</dt><dd className="num">{formatMoneyExact(subtotal)}</dd></div>
-          <div className="flex justify-between"><dt className="text-ink-2">Discount</dt><dd className="num text-lime">−{formatMoneyExact(subtotal - total)}</dd></div>
+          {subtotal - total > 0 && <div className="flex justify-between"><dt className="text-ink-2">Discount</dt><dd className="num text-lime">−{formatMoneyExact(subtotal - total)}</dd></div>}
           <div className="flex justify-between border-t border-rule-2 pt-3"><dt>Total</dt><dd className="num text-2xl font-extralight">{formatMoneyExact(total)}</dd></div>
         </dl>
         <Button size="lg" className="mt-6 w-full" render={<Link href="/checkout" />}>Continue to checkout</Button>

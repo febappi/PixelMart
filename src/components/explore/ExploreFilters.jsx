@@ -77,13 +77,13 @@ const FilterBody = ({ categories, params, update }) => {
 
       <fieldset>
         <legend className="text-ink">Price range</legend>
-        <form onSubmit={applyPrice} className="mt-3 flex items-center gap-2">
+        <form onSubmit={applyPrice} className="mt-3 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
           <label className="sr-only" htmlFor="min-price">Minimum price</label>
           <input id="min-price" type="number" min="0" inputMode="decimal" placeholder="Min $" value={minPrice} onChange={(event) => setMinPrice(event.target.value)} className="num h-10 w-full min-w-0 rounded-[4px] border border-rule-2 bg-paper-2 px-3 text-ink outline-none focus:border-lime" />
           <span className="text-steel">to</span>
           <label className="sr-only" htmlFor="max-price">Maximum price</label>
           <input id="max-price" type="number" min="0" inputMode="decimal" placeholder="Max $" value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} className="num h-10 w-full min-w-0 rounded-[4px] border border-rule-2 bg-paper-2 px-3 text-ink outline-none focus:border-lime" />
-          <Button type="submit" variant="outline" className="h-10 shrink-0">Apply</Button>
+          <Button type="submit" variant="outline" className="col-span-3 h-10">Apply price</Button>
         </form>
       </fieldset>
 
@@ -151,7 +151,7 @@ const ExploreFilters = ({ categories = [], result }) => {
   return (
     <div className="grid gap-10 lg:grid-cols-[270px_minmax(0,1fr)]">
       <aside className="hidden lg:block" aria-label="Filters">
-        <div className="sticky top-24 max-h-[calc(100svh-7rem)] overflow-y-auto pr-2 pb-6">
+        <div className="sticky top-24 max-h-[calc(100svh-7rem)] overflow-y-auto pr-3 pb-6 [scrollbar-color:var(--color-rule-2)_transparent] [scrollbar-width:thin]">
           <FilterBody key={paramsKey} categories={categories} params={params} update={update} />
         </div>
       </aside>

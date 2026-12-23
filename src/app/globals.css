@@ -121,6 +121,11 @@
 }
 
 @layer base {
+  /* Lets grid columns shrink on phones instead of being pushed wide by charts or long names */
+  .grid > * {
+    min-width: 0;
+  }
+
   * {
     @apply border-border outline-ring/50;
   }

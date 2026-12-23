@@ -126,7 +126,7 @@ There is no admin option on the register page. The only way to get an admin acco
 | `BETTER_AUTH_SECRET` | Long random string |
 | `BETTER_AUTH_URL` | This app's URL, e.g. `http://localhost:3000` |
 | `MONGODB_URI`, `DB_NAME` | Same database as the server |
-| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google login (the button hides itself when these are empty) |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google login. When these are empty, the button shows a "not set up yet" message |
 | `IMGBB_API_KEY` | Image uploads |
 | `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` | Used once by `npm run create-admin` |
 
