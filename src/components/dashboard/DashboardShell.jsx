@@ -14,6 +14,11 @@ import { cn } from "@/lib/utils";
 import { dashboardNav, isNavActive } from "./nav";
 import { initialsOf } from "@/lib/format";
 
+const siteLinks = [
+  { href: "/", label: "Home" },
+  { href: "/products", label: "Explore products" },
+];
+
 const NavList = ({ items, pathname, onNavigate }) => (
   <ul className="space-y-1">
     {items.map((item) => {
@@ -69,11 +74,13 @@ const SidebarContent = ({ user, pathname, onNavigate, logout }) => (
   </div>
 );
 
-// Full-width dashboard: sidebar with the profile block and role menu, sheet menu on small screens
+// Full-width dashboard: sidebar with the profile block and role menu, top bar with the current page,
+// and a sheet menu on small screens
 const DashboardShell = ({ user, children }) => {
   const pathname = usePathname();
   const logout = useLogout();
   const [open, setOpen] = useState(false);
+  const current = dashboardNav[user.role].find((item) => isNavActive(pathname, item));
 
   return (
     <div className="flex min-h-svh">
@@ -96,6 +103,24 @@ const DashboardShell = ({ user, children }) => {
             </SheetContent>
           </Sheet>
           <Logo />
+        </header>
+        <header className="sticky top-0 z-30 hidden h-16 items-center justify-between gap-6 border-b border-rule bg-paper/90 px-10 backdrop-blur-md lg:flex">
+          <p className="truncate text-sm text-steel">
+            {roleLabels[user.role]} dashboard <span aria-hidden="true">/</span> <span className="text-ink">{current?.label || "Overview"}</span>
+          </p>
+          <nav aria-label="Site" className="flex items-center gap-1">
+            {siteLinks.map((link) => (
+              <Link key={link.href} href={link.href} className="rounded-full px-3 py-1.5 text-[0.95rem] text-ink-2 transition-colors hover:bg-paper-2 hover:text-ink">
+                {link.label}
+              </Link>
+            ))}
+            <Link href={`/dashboard/${user.role}/profile`} aria-label="Your profile" className="ml-2 rounded-full">
+              <Avatar className="size-9 border border-rule-2">
+                <AvatarImage src={user.image || undefined} alt="" />
+                <AvatarFallback className="bg-paper-3 text-xs">{initialsOf(user.name)}</AvatarFallback>
+              </Avatar>
+            </Link>
+          </nav>
         </header>
         <main id="main" className="min-w-0 flex-1 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">{children}</main>
       </div>

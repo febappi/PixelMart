@@ -13,7 +13,7 @@ const sections = [
   ] },
   { id: "use", title: "How we use it", body: [
     "We use your details to run your account, deliver the products you buy, show sellers their sales, and let admins review sellers, products and reviews.",
-    "Product recommendations are made from your search text and the products in our catalogue. If an AI service is used, it receives only that text and product details, never your name, email or payment data.",
+    "Product recommendations are made from your search text and the products in our catalogue. When Google Gemini is used to rank them, it receives only that text and product details. We never add your name, email or payment data, so please don't type personal details into the search.",
   ] },
   { id: "sharing", title: "What sellers and others see", body: [
     "Sellers see the buyer name on their sales and on reviews of their products. Your review, name and rating are public on the product page. We do not sell your data to anyone.",

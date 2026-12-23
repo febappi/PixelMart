@@ -77,7 +77,7 @@ const AdminProductsView = () => {
       ),
     },
     { key: "price", label: "Price", render: (product) => <Price price={product.price} discountPrice={product.discountPrice} size="text-base" /> },
-    { key: "date", label: "Updated", render: (product) => <span className="num text-ink-2">{formatDate(product.updatedAt)}</span> },
+    { key: "date", label: "Submitted", render: (product) => <span className="num text-ink-2">{formatDate(product.createdAt)}</span> },
     {
       key: "status",
       label: "Status",

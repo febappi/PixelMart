@@ -120,7 +120,7 @@ const FilterBody = ({ categories, params, update }) => {
 };
 
 const ExploreFilters = ({ categories = [], result }) => {
-  const { products = [], total = 0, page = 1, totalPages = 1, limit = 12 } = result || {};
+  const { products = [], total = 0, page = 1, totalPages = 1, limit = 9 } = result || {};
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();

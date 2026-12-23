@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
-import { DribbbleIcon, GitHubIcon, LinkedInIcon, XIcon } from "@/components/shared/SocialIcons";
+import { FacebookIcon, GitHubIcon, LinkedInIcon, XIcon } from "@/components/shared/SocialIcons";
 import { SITE } from "@/lib/constants";
 import Logo from "./Logo";
 
@@ -28,9 +28,9 @@ const columns = [
 
 const socials = [
   { href: "https://x.com", label: "PixelMart on X", Icon: XIcon },
-  { href: "https://github.com", label: "PixelMart on GitHub", Icon: GitHubIcon },
-  { href: "https://linkedin.com", label: "PixelMart on LinkedIn", Icon: LinkedInIcon },
-  { href: "https://dribbble.com", label: "PixelMart on Dribbble", Icon: DribbbleIcon },
+  { href: "https://github.com/febappi", label: "PixelMart on GitHub", Icon: GitHubIcon },
+  { href: "https://www.linkedin.com/in/febappi", label: "PixelMart on LinkedIn", Icon: LinkedInIcon },
+  { href: "https://www.facebook.com/febappi", label: "PixelMart on Facebook", Icon: FacebookIcon },
 ];
 
 const Footer = () => (

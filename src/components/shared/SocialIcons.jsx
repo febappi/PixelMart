@@ -17,9 +17,8 @@ export const LinkedInIcon = (props) => (
   </svg>
 );
 
-export const DribbbleIcon = (props) => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" {...props}>
-    <circle cx="12" cy="12" r="10" />
-    <path d="M8.6 2.6c3.4 4.4 5.7 9.8 6.9 18.2M2.1 10.6c6.2.2 12.2-.9 17.2-4.6M4.6 18.8c3.6-4.6 9.4-6.6 17.2-5.2" />
+export const FacebookIcon = (props) => (
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" {...props}>
+    <path d="M13.5 22v-8.2h2.8l.5-3.4h-3.3V8.2c0-1 .5-1.9 1.9-1.9h1.6V3.4S15.6 3.1 14.3 3.1c-2.9 0-4.7 1.7-4.7 4.9v2.4H6.5v3.4h3.1V22h3.9Z" />
   </svg>
 );

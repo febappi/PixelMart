@@ -15,7 +15,7 @@ const TableToolbar = ({ search, onSearch, placeholder = "Search", filters = [] }
             event.preventDefault();
             onSearch(value.trim());
           }}
-          className="flex h-11 flex-1 items-center gap-2 rounded-[4px] border border-rule-2 bg-paper-2 px-3 focus-within:border-lime"
+          className="flex h-11 items-center md:flex-1 gap-2 rounded-[4px] border border-rule-2 bg-paper-2 px-3 focus-within:border-lime"
           role="search"
         >
           <Search className="size-4 text-steel" aria-hidden="true" />

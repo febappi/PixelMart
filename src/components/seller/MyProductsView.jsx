@@ -18,6 +18,7 @@ import { Rating } from "@/components/shared/Stars";
 import StatusBadge from "@/components/shared/StatusBadge";
 import { useApi } from "@/hooks/useApi";
 import { apiFetch } from "@/lib/api";
+import { formatDate } from "@/lib/format";
 import { toQuery } from "@/lib/query";
 
 const statusOptions = [
@@ -86,6 +87,7 @@ const MyProductsView = () => {
         </div>
       ),
     },
+    { key: "created", label: "Created", render: (product) => <span className="num text-ink-2">{formatDate(product.createdAt)}</span> },
     { key: "sales", label: "Sales", align: "right", render: (product) => <span className="num">{product.totalSales}</span> },
     { key: "rating", label: "Rating", render: (product) => <Rating value={product.avgRating} count={product.reviewCount} /> },
     {

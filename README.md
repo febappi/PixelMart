@@ -51,7 +51,7 @@ This repository is the Next.js frontend. It also runs Better Auth, which signs u
 - Manage users (search, filter, change role, block and unblock), seller applications, products (approve, reject with a reason, archive, delete), orders, payments and reviews (remove with a reason).
 
 **Extras beyond the brief**
-- AI product recommender ("Ask the scanner"), with a keyword fallback when no AI key is set.
+- AI product recommender ("Ask the scanner"), ranked by Google Gemini, with a keyword fallback when no AI key is set.
 - Wishlist, product comparison and product update notes shown to past buyers.
 - Earnings calculator for sellers.
 

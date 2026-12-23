@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 import ContactForm from "@/components/shared/ContactForm";
 import { SITE } from "@/lib/constants";
 
@@ -7,8 +7,7 @@ export const metadata = { title: "Contact", description: "Get in touch with the 
 const channels = [
   { icon: Mail, label: "Email", value: SITE.email, href: `mailto:${SITE.email}` },
   { icon: Phone, label: "Phone", value: SITE.phone, href: `tel:${SITE.phone.replace(/\s/g, "")}` },
-  { icon: MapPin, label: "Office", value: SITE.address },
-  { icon: Clock, label: "Hours", value: "Sunday to Thursday, 10:00 to 18:00" },
+  { icon: MapPin, label: "Location", value: SITE.address },
 ];
 
 export default function ContactPage() {
@@ -16,7 +15,7 @@ export default function ContactPage() {
     <div className="shell grid gap-12 py-16 md:py-24 lg:grid-cols-[1fr_1.3fr]">
       <div>
         <h1 className="text-[clamp(2.6rem,1.8rem+3vw,4rem)]">Talk to us</h1>
-        <p className="mt-5 max-w-md text-lg text-ink-2">Questions about a purchase, a payment or selling on PixelMart? We usually reply within one working day.</p>
+        <p className="mt-5 max-w-md text-lg text-ink-2">Questions about a purchase, a payment or selling on PixelMart?</p>
         <ul className="mt-10 space-y-3">
           {channels.map((channel) => (
             <li key={channel.label} className="flex items-center gap-4 rounded-[4px] border border-rule px-4 py-3.5">

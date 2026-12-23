@@ -17,7 +17,7 @@ export const COMMISSION_RATE = 0.1;
 export const SITE = {
   name: "PixelMart",
   tagline: "Digital assets, inspected before you buy.",
-  email: "hello@pixelmart.dev",
-  phone: "+880 1700 000000",
+  email: "febappi@gmail.com",
+  phone: "+880 1721 889990",
   address: "Dhaka, Bangladesh",
 };

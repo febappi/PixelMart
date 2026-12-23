@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Ban, ShieldCheck, Users } from "lucide-react";
+import { Ban, Eye, ShieldCheck, Users } from "lucide-react";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -13,6 +13,7 @@ import EmptyState from "@/components/shared/EmptyState";
 import NativeSelect from "@/components/shared/NativeSelect";
 import Pagination from "@/components/shared/Pagination";
 import StatusBadge from "@/components/shared/StatusBadge";
+import UserDialog from "./UserDialog";
 import { useApi } from "@/hooks/useApi";
 import { apiFetch } from "@/lib/api";
 import { formatDate, initialsOf } from "@/lib/format";
@@ -25,6 +26,7 @@ const UsersView = ({ currentUserId }) => {
   const { data, loading, error, reload } = useApi(`/users${toQuery({ ...query, limit: 10 })}`);
   const [pending, setPending] = useState(null);
   const [busy, setBusy] = useState(false);
+  const [viewing, setViewing] = useState(null);
 
   const confirm = async () => {
     setBusy(true);
@@ -79,17 +81,19 @@ const UsersView = ({ currentUserId }) => {
     { key: "joined", label: "Joined", render: (user) => <span className="num text-ink-2">{formatDate(user.createdAt)}</span> },
     {
       key: "actions",
-      label: "Access",
+      label: "Actions",
       align: "right",
-      render: (user) =>
-        String(user._id) === currentUserId ? (
-          <span className="text-sm text-steel">Your account</span>
-        ) : (
-          <Button size="sm" variant={user.isBlocked ? "outline" : "ghost"} className={user.isBlocked ? "" : "text-danger"} onClick={() => setPending({ type: "block", user })}>
-            {user.isBlocked ? <ShieldCheck data-icon="inline-start" /> : <Ban data-icon="inline-start" />}
-            {user.isBlocked ? "Unblock" : "Block"}
-          </Button>
-        ),
+      render: (user) => (
+        <div className="flex items-center justify-end gap-1.5">
+          <Button size="sm" variant="ghost" onClick={() => setViewing(user)}><Eye data-icon="inline-start" /> Details</Button>
+          {String(user._id) !== currentUserId && (
+            <Button size="sm" variant={user.isBlocked ? "outline" : "ghost"} className={user.isBlocked ? "" : "text-danger"} onClick={() => setPending({ type: "block", user })}>
+              {user.isBlocked ? <ShieldCheck data-icon="inline-start" /> : <Ban data-icon="inline-start" />}
+              {user.isBlocked ? "Unblock" : "Block"}
+            </Button>
+          )}
+        </div>
+      ),
     },
   ];
 
@@ -119,6 +123,7 @@ const UsersView = ({ currentUserId }) => {
           {data && <Pagination page={data.page} totalPages={data.totalPages} total={data.total} limit={data.limit} onPageChange={(page) => setQuery({ ...query, page })} label="users" />}
         </div>
       )}
+      <UserDialog user={viewing} onClose={() => setViewing(null)} />
       <ConfirmDialog open={Boolean(pending)} onOpenChange={(value) => !value && setPending(null)} title={dialog.title} description={dialog.description} confirmLabel={dialog.label} onConfirm={confirm} busy={busy} destructive={pending?.type === "block" && !pending.user.isBlocked} />
     </>
   );
