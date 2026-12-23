@@ -6,7 +6,7 @@ import SearchBar from "@/components/shared/SearchBar";
 
 export const metadata = { title: "Page not found" };
 
-// 404: the scanner found nothing at this address
+// 404: no page at this address
 export default function NotFound() {
   return (
     <>

@@ -280,6 +280,11 @@
   }
 }
 
+/* Hero previews: one pixel of the cover clearing */
+@keyframes pixel-clear {
+  to { opacity: 0; }
+}
+
 @keyframes scan {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(300%); }

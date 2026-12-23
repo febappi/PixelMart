@@ -2,7 +2,7 @@ import { Download, FileSearch, ScanSearch, ShieldCheck } from "lucide-react";
 import Reveal from "@/components/shared/Reveal";
 
 const steps = [
-  { icon: ScanSearch, title: "Find", text: "Search by name, software or file type, or describe it to the AI scanner." },
+  { icon: ScanSearch, title: "Find", text: "Search by name, software or file type, or describe it to our AI helper." },
   { icon: FileSearch, title: "Inspect", text: "Every listing shows its format, size, previews, update date and verified reviews." },
   { icon: ShieldCheck, title: "Pay", text: "Checkout runs on Stripe and is confirmed by our server before access opens." },
   { icon: Download, title: "Download", text: "Your files stay in My Purchases, ready to download again at any time." },

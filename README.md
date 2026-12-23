@@ -1,3 +1,5 @@
+<img src="public/logo.svg" alt="PixelMart logo" width="64" height="64">
+
 # PixelMart (client)
 
 PixelMart is a multi-vendor marketplace for digital products: website templates, UI kits, source code, graphics, illustrations, e-books, presentation templates and fonts. Independent creators apply to sell, list products after admin approval, and keep 90% of each sale. Buyers search, compare, pay with Stripe and download their files from a private store.
@@ -22,7 +24,7 @@ This repository is the Next.js frontend. It also runs Better Auth, which signs u
 ## Features
 
 **Everyone**
-- Home page with a search bar, an animated "asset scanner" hero, featured products, a trending sales log, how it works, AI recommendations, why PixelMart, latest reviews, a creators index and an earnings calculator for sellers.
+- Home page with a search bar, a hero that shows one real product per asset type with its previews, size and price, featured products, a trending sales log, how it works, AI recommendations, why PixelMart, latest reviews, a creators index and an earnings calculator for sellers.
 - Explore page with search, category, price range, rating and file-type filters, five sort orders and pagination. Every filter lives in the URL and is applied by the server, so results can be shared and bookmarked.
 - Product details with a gallery, an "inspection report" (format, file size, sales, rating, dates), seller card, verified-purchase reviews and similar products.
 - Compare up to three products side by side; the better value in each row is marked.
@@ -51,7 +53,7 @@ This repository is the Next.js frontend. It also runs Better Auth, which signs u
 - Manage users (search, filter, change role, block and unblock), seller applications, products (approve, reject with a reason, archive, delete), orders, payments and reviews (remove with a reason).
 
 **AI recommendations**
-- "Ask the scanner" on the home page: describe what you need and Google Gemini picks matching products and says why. If the AI is unavailable, it shows keyword matches instead.
+- "Not sure what you need?" on the home page: describe what you need and Google Gemini picks matching products and says why. If the AI is unavailable, it shows keyword matches instead.
 
 **Optional features**
 - Wishlist, product comparison and product update notes shown to past buyers.

@@ -15,14 +15,32 @@ import Reveal from "@/components/shared/Reveal";
 import SectionHeading from "@/components/shared/SectionHeading";
 import { publicFetch } from "@/lib/server-api";
 
+// One product per category for the hero, the best seller first
+const pickShowcase = (categories, products) =>
+  categories.flatMap((category) => {
+    const product = products.find((entry) => entry.category === category.slug && entry.thumbnail);
+    if (!product) return [];
+    return {
+      id: product._id,
+      type: category.name,
+      name: product.name,
+      fileType: product.fileType,
+      fileSize: product.fileSize,
+      price: product.price,
+      discountPrice: product.discountPrice,
+      images: [...new Set([product.thumbnail, ...(product.previewImages || [])])].slice(0, 3),
+    };
+  });
+
 export default async function HomePage() {
-  const [featured, trending, categories, reviews, creators, stats] = await Promise.all([
+  const [featured, trending, categories, reviews, creators, stats, popular] = await Promise.all([
     publicFetch("/products/featured"),
     publicFetch("/products/trending"),
     publicFetch("/categories"),
     publicFetch("/reviews/latest"),
     publicFetch("/users/creators"),
     publicFetch("/stats/home"),
+    publicFetch("/products?sort=popular&limit=50"),
   ]);
 
   const featuredProducts = featured || [];
@@ -32,7 +50,7 @@ export default async function HomePage() {
 
   return (
     <>
-      <HomeHero categories={categories || []} stats={stats} />
+      <HomeHero showcase={pickShowcase(categories || [], popular?.products || [])} stats={stats} />
 
       <section className="shell py-20 md:py-28" aria-labelledby="featured-title">
         <SectionHeading
@@ -86,7 +104,7 @@ export default async function HomePage() {
       <section className="border-y border-rule bg-paper-2/40 py-20 md:py-28" aria-labelledby="ai-title">
         <div className="shell">
           <SectionHeading
-            title={<span id="ai-title">Ask the scanner</span>}
+            title={<span id="ai-title">Not sure what you need?</span>}
             lead="Describe the project you are working on. Our AI reads the catalogue and suggests the products that fit, with a reason for each."
           />
           <div className="mt-10">

@@ -10,7 +10,7 @@ import { apiFetch } from "@/lib/api";
 
 const EXAMPLES = ["A dark admin dashboard kit for Figma", "Pitch deck for a startup under $25", "React landing page template"];
 
-// "Ask the scanner": the Express server narrows the catalogue and an AI model ranks it.
+// AI recommendations: the Express server narrows the catalogue and an AI model ranks it.
 // If the AI is unavailable the server answers with keyword matches and says so.
 const AiRecommender = ({ compact = false }) => {
   const [query, setQuery] = useState("");
@@ -59,7 +59,7 @@ const AiRecommender = ({ compact = false }) => {
           />
         </div>
         <Button type="submit" size="lg" disabled={loading}>
-          {loading ? "Scanning…" : "Find matches"}
+          {loading ? "Searching…" : "Find matches"}
         </Button>
       </form>
 
@@ -82,7 +82,7 @@ const AiRecommender = ({ compact = false }) => {
 
       {loading && (
         <div className="mt-6">
-          <ScanLoader label="Scanning the catalogue for matches" />
+          <ScanLoader label="Looking through the catalogue" />
           <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {Array.from({ length: compact ? 2 : 3 }, (_, index) => <ProductCardSkeleton key={index} />)}
           </div>
