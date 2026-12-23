@@ -6,9 +6,9 @@ PixelMart is a multi-vendor marketplace for digital products: website templates,
 
 This repository is the Next.js frontend. It also runs Better Auth, which signs users in and issues the tokens the Express API checks.
 
-- **Live site:** _add after deploying_
-- **Live API:** _add after deploying_
-- **Client repository:** _add link_ · **Server repository:** _add link_
+- **Live site:** https://pixelmart-bd.vercel.app
+- **Live API:** https://pixelmart-bd-server.vercel.app
+- **Client repository:** https://github.com/febappi/PixelMart · **Server repository:** https://github.com/febappi/PixelMart-Server
 
 ## Contents
 
