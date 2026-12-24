@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const CreatorsIndex = ({ creators = [], products = [] }) => {
   const alone = creators.length === 1;
   return (
-    <ul className={cn("grid gap-5", !alone && "sm:grid-cols-2", creators.length > 2 && "lg:grid-cols-4", creators.length === 3 && "lg:grid-cols-3")}>
+    <ul className={cn("grid gap-5", !alone && "sm:grid-cols-2", creators.length > 2 && "lg:grid-cols-3", creators.length === 4 && "lg:grid-cols-4")}>
       {creators.map((creator, index) => {
         const work = products.filter((product) => product.sellerId === creator._id).slice(0, alone ? 6 : 3);
         return (
