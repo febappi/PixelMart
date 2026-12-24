@@ -2,6 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { getSessionCookie } from "better-auth/cookies";
 import { auth } from "./auth";
 import { ensureConnected } from "./db";
 import { ROLES, dashboardPaths } from "./roles";
@@ -16,7 +17,7 @@ const toSessionUser = (user) => ({
 });
 
 // Retries briefly; a serverless instance can resume with a closed database connection
-const withRetry = async (label, task, attempts = 3) => {
+const withRetry = async (label, task, attempts = 2) => {
   for (let attempt = 1; ; attempt++) {
     try {
       await ensureConnected();
@@ -33,6 +34,8 @@ const withRetry = async (label, task, attempts = 3) => {
 export const getSessionUser = cache(async () => {
   try {
     const requestHeaders = await headers();
+    // Guests have no session cookie, so their pages never wait for the database
+    if (!getSessionCookie(requestHeaders)) return null;
     const session = await withRetry("getSession", () => auth.api.getSession({ headers: requestHeaders }));
     return session ? toSessionUser(session.user) : null;
   } catch {
@@ -55,6 +58,7 @@ export const requireRole = async (role, currentPath) => {
 
 export const getServerToken = async () => {
   const requestHeaders = await headers();
+  if (!getSessionCookie(requestHeaders)) return null;
   const result = await withRetry("getToken", () => auth.api.getToken({ headers: requestHeaders }));
   return result?.token || null;
 };
