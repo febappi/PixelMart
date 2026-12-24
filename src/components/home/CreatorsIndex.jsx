@@ -27,16 +27,19 @@ const CreatorsIndex = ({ creators = [], products = [] }) => {
                 </Avatar>
                 <h3 className="mt-5 text-2xl">{creator.name} {creator.isVerified && <VerifiedBadge />}</h3>
                 {creator.bio && <p className="mt-2 line-clamp-2 text-ink-2">{creator.bio}</p>}
-                <dl className="mt-5 grid w-full max-w-xs grid-cols-2 border-y border-rule py-3">
-                  <div>
-                    <dt className="label">Products</dt>
-                    <dd className="num text-2xl font-extralight text-ink">{creator.productCount}</dd>
-                  </div>
-                  <div className="border-l border-rule">
-                    <dt className="label">Sales</dt>
-                    <dd className="num text-2xl font-extralight text-ink">{creator.totalSales}</dd>
-                  </div>
-                </dl>
+                {/* Pushed down, so the numbers line up when a creator has no bio */}
+                <div className="mt-auto flex w-full justify-center pt-5">
+                  <dl className="grid w-full max-w-xs grid-cols-2 border-y border-rule py-3">
+                    <div>
+                      <dt className="label">Products</dt>
+                      <dd className="num text-2xl font-extralight text-ink">{creator.productCount}</dd>
+                    </div>
+                    <div className="border-l border-rule">
+                      <dt className="label">Sales</dt>
+                      <dd className="num text-2xl font-extralight text-ink">{creator.totalSales}</dd>
+                    </div>
+                  </dl>
+                </div>
                 <span className="mt-5 inline-flex items-center gap-2 text-lime">
                   See their work <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
                 </span>

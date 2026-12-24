@@ -13,7 +13,7 @@ const sections = [
   ] },
   { id: "use", title: "How we use it", body: [
     "We use your details to run your account, deliver the products you buy, show sellers their sales, and let admins review sellers, products and reviews.",
-    "Product recommendations are made from your search text and the products in our catalogue. When Google Gemini is used to rank them, it receives only that text and product details. We never add your name, email or payment data, so please don't type personal details into the search.",
+    "Product recommendations and the chat assistant use Google Gemini. It receives the text you type, plus information that is already public on PixelMart, such as product details, store names and review text without the reviewer's name. We never add your name, email or payment data, so please don't type personal details into the search or the chat.",
   ] },
   { id: "sharing", title: "What sellers and others see", body: [
     "Sellers see the buyer name on their sales and on reviews of their products. Your review, name and rating are public on the product page. We do not sell your data to anyone.",
@@ -28,5 +28,5 @@ const sections = [
 ];
 
 export default function PrivacyPage() {
-  return <LegalPage title="Privacy policy" updated="1 December 2026" intro="This page explains what PixelMart stores about you, why, and who can see it." sections={sections} />;
+  return <LegalPage title="Privacy policy" updated="24 December 2026" intro="This page explains what PixelMart stores about you, why, and who can see it." sections={sections} />;
 }

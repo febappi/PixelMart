@@ -50,7 +50,7 @@ This repository is the Next.js app. It also runs Better Auth, which signs users 
 | | |
 |---|---|
 | **Search that works together** | Search, category, price, rating, file type, sorting and pagination all run on the server and live in the URL, so any result can be shared. |
-| **AI recommendations** | Describe a project and Google Gemini picks matching products and says why. A chat assistant on the public pages answers questions and suggests products. If the AI is unavailable, keyword matches take over. |
+| **AI recommendations** | Describe a project and Google Gemini picks matching products and says why. A chat assistant on the public pages suggests products and answers questions about PixelMart, from contact details to refunds and selling. If the AI is unavailable, keyword matches take over. |
 | **Safe checkout** | The server prices the order and opens Stripe Checkout. Nothing unlocks until Stripe confirms the payment. |
 | **Private downloads** | Product files are never public. Only a buyer who paid, the seller who owns the file or an admin can download it. |
 | **Verified reviews** | One review per purchased product, which the buyer can edit or delete. Sellers cannot review their own products. |

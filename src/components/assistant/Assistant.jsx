@@ -9,13 +9,14 @@ import { AnimatePresence, motion } from "motion/react";
 import { LogoMark } from "@/components/layout/Logo";
 import Price from "@/components/shared/Price";
 import { apiFetch } from "@/lib/api";
+import { SITE } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { clearChat, OPEN_EVENT, readChat, saveChat } from "./open";
 
 const TEASER_KEY = "pixelmart-chat-teaser";
 const HIDDEN_ON = ["/checkout", "/payment"]; // nothing should sit over the payment steps
 
-const STARTERS = ["Find me something under $15", "What do I get when I buy?", "How do I become a seller?", "Can I get a refund?"];
+const STARTERS = ["Find me something under $15", "How do I become a seller?", "Can I get a refund?", "How can I contact you?"];
 
 // The server names a page; the paths and labels stay here
 const pagesFor = (role) => ({
@@ -24,10 +25,22 @@ const pagesFor = (role) => ({
   compare: { href: "/compare", label: "Compare products" },
   cart: { href: "/cart", label: "Open your cart" },
   purchases: { href: `/dashboard/${role === "seller" ? "seller" : "buyer"}/purchases`, label: "My purchases" },
+  wishlist: { href: `/dashboard/${role === "seller" ? "seller" : "buyer"}/wishlist`, label: "Your wishlist" },
+  login: { href: "/login", label: "Log in" },
   register: { href: "/register", label: "Create an account" },
+  about: { href: "/about", label: "About PixelMart" },
   contact: { href: "/contact", label: "Contact us" },
   terms: { href: "/terms", label: "Read the terms" },
+  privacy: { href: "/privacy", label: "Privacy policy" },
 });
+
+// Our own email and phone number in a reply can be tapped to write or call
+const CONTACT_LINKS = { [SITE.email]: `mailto:${SITE.email}`, [SITE.phone]: `tel:${SITE.phone.replace(/\s/g, "")}` };
+const CONTACT_PATTERN = new RegExp(`(${Object.keys(CONTACT_LINKS).map((value) => value.replace(/[.+]/g, "\\$&")).join("|")})`);
+const withContactLinks = (text) =>
+  text.split(CONTACT_PATTERN).map((part, index) =>
+    CONTACT_LINKS[part] ? <a key={index} href={CONTACT_LINKS[part]} className="whitespace-nowrap text-lime underline underline-offset-4 hover:text-lime-hi">{part}</a> : part
+  );
 
 const Typing = () => (
   <div className="flex w-fit items-center gap-1.5 rounded-[4px] bg-paper-3 px-4 py-3.5" role="status" aria-label="The assistant is typing">
@@ -187,7 +200,7 @@ const Assistant = ({ role }) => {
               {messages.length === 0 && (
                 <div>
                   <p className="text-2xl leading-tight font-light text-ink">Hi! What are you looking for?</p>
-                  <p className="mt-2 text-[0.95rem] text-ink-2">I can find products for you and explain how PixelMart works.</p>
+                  <p className="mt-2 text-[0.95rem] text-ink-2">I can find products and answer questions about buying, selling and PixelMart.</p>
                   <div className="mt-5 grid gap-2">
                     {STARTERS.map((starter) => (
                       <button key={starter} type="button" onClick={() => send(starter)} className="group flex items-center justify-between gap-3 rounded-[4px] border border-rule-2 px-3.5 py-2.5 text-left text-[0.95rem] text-ink-2 transition-colors hover:border-lime hover:text-ink">
@@ -204,7 +217,7 @@ const Assistant = ({ role }) => {
                 return (
                   <div key={index} className={cn("flex animate-[page-enter_300ms_var(--ease-out)] flex-col gap-2", message.role === "user" ? "items-end" : "items-start")}>
                     <p className={cn("max-w-[88%] rounded-[4px] px-3.5 py-2.5 text-[0.95rem] leading-relaxed whitespace-pre-line [overflow-wrap:anywhere]", message.role === "user" ? "bg-lime font-normal text-lime-ink" : "bg-paper-3 text-ink", message.failed && "text-danger")}>
-                      {message.content}
+                      {message.role === "assistant" ? withContactLinks(message.content) : message.content}
                     </p>
                     {message.failed && (
                       <button type="button" onClick={() => retry(message)} className="text-sm text-lime hover:underline">Edit and send again</button>

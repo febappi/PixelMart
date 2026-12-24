@@ -14,6 +14,7 @@ export const SORT_OPTIONS = [
 
 export const COMMISSION_RATE = 0.1;
 
+// The server's ai/siteInfo.js repeats the contact details for the assistant; change both together
 export const SITE = {
   name: "PixelMart",
   tagline: "Digital assets, inspected before you buy.",
