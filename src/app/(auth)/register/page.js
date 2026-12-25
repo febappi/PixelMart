@@ -5,7 +5,7 @@ import { isGoogleEnabled } from "@/lib/auth";
 import { dashboardPaths } from "@/lib/roles";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata = { title: "Create an account" };
+export const metadata = { title: "Create an Account" };
 
 export default async function RegisterPage() {
   const user = await getSessionUser();

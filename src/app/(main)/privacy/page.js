@@ -1,7 +1,7 @@
 import LegalPage from "@/components/legal/LegalPage";
 import { SITE } from "@/lib/constants";
 
-export const metadata = { title: "Privacy policy" };
+export const metadata = { title: "Privacy Policy" };
 
 const sections = [
   { id: "collect", title: "What we collect", body: [

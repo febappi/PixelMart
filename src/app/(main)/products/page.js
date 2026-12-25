@@ -3,7 +3,7 @@ import { toQuery } from "@/lib/query";
 import { publicFetch } from "@/lib/server-api";
 
 export const metadata = {
-  title: "Explore products",
+  title: "Explore Products",
   description: "Search and filter templates, UI kits, source code, graphics, fonts, e-books and presentation templates.",
 };
 

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CircleAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
-export const metadata = { title: "Payment failed" };
+export const metadata = { title: "Payment Failed" };
 
 export default function PaymentFailedPage() {
   return (

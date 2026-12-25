@@ -8,7 +8,7 @@ import { dashboardPaths } from "@/lib/roles";
 import { getSessionUser } from "@/lib/session";
 
 export const metadata = {
-  title: "Become a seller",
+  title: "Become a Seller",
   description: "Apply to sell templates, UI kits, code, graphics, fonts and e-books on PixelMart and keep 90% of every sale.",
 };
 

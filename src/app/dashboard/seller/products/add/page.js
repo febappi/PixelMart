@@ -2,7 +2,7 @@ import PageHeader from "@/components/dashboard/PageHeader";
 import ProductForm from "@/components/seller/ProductForm";
 import { publicFetch } from "@/lib/server-api";
 
-export const metadata = { title: "Add product" };
+export const metadata = { title: "Add Product" };
 
 export default async function AddProductPage() {
   const categories = await publicFetch("/categories", { revalidate: 300 });

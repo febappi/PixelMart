@@ -13,7 +13,7 @@ const geologica = Geologica({
 
 export const metadata = {
   title: {
-    default: "PixelMart: digital assets, inspected before you buy",
+    default: "PixelMart | Digital Assets Marketplace",
     template: "%s | PixelMart",
   },
   description:

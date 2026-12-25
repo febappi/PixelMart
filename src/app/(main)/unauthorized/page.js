@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { getSessionUser } from "@/lib/session";
 import { dashboardPaths, roleLabels } from "@/lib/roles";
 
-export const metadata = { title: "Access denied" };
+export const metadata = { title: "Access Denied" };
 
 export default async function UnauthorizedPage() {
   const user = await getSessionUser();

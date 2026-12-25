@@ -5,7 +5,7 @@ import StatusBadge from "@/components/shared/StatusBadge";
 import { publicFetch, serverFetch } from "@/lib/server-api";
 import { requireRole } from "@/lib/session";
 
-export const metadata = { title: "Edit product" };
+export const metadata = { title: "Edit Product" };
 
 export default async function EditProductPage({ params }) {
   const { id } = await params;

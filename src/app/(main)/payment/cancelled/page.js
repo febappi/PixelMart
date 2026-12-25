@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import PaymentCancelled from "@/components/checkout/PaymentCancelled";
 
-export const metadata = { title: "Payment cancelled" };
+export const metadata = { title: "Payment Cancelled" };
 
 export default function PaymentCancelledPage() {
   return (

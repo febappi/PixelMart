@@ -4,7 +4,7 @@ import Footer from "@/components/layout/Footer";
 import Navbar from "@/components/layout/Navbar";
 import SearchBar from "@/components/shared/SearchBar";
 
-export const metadata = { title: "Page not found" };
+export const metadata = { title: "Page Not Found" };
 
 // 404: no page at this address
 export default function NotFound() {

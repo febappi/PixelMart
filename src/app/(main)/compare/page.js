@@ -1,6 +1,6 @@
 import CompareView from "@/components/explore/CompareView";
 
-export const metadata = { title: "Compare products" };
+export const metadata = { title: "Compare Products" };
 
 export default function ComparePage() {
   return (

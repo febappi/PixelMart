@@ -2,7 +2,7 @@ import Panel from "@/components/dashboard/Panel";
 import PageHeader from "@/components/dashboard/PageHeader";
 import SellerApplication from "@/components/seller/SellerApplication";
 
-export const metadata = { title: "Become a seller" };
+export const metadata = { title: "Become a Seller" };
 
 export default function BuyerBecomeSellerPage() {
   return (

@@ -1,7 +1,7 @@
 import LegalPage from "@/components/legal/LegalPage";
 import { SITE } from "@/lib/constants";
 
-export const metadata = { title: "Terms of service" };
+export const metadata = { title: "Terms of Service" };
 
 const sections = [
   { id: "accounts", title: "Accounts", body: [

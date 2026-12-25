@@ -5,7 +5,7 @@ import { isGoogleEnabled } from "@/lib/auth";
 import { dashboardPaths, safeRedirect } from "@/lib/roles";
 import { getSessionUser } from "@/lib/session";
 
-export const metadata = { title: "Log in" };
+export const metadata = { title: "Log In" };
 
 export default async function LoginPage({ searchParams }) {
   const user = await getSessionUser();
