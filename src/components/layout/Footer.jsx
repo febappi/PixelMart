@@ -28,7 +28,7 @@ const columns = [
 ];
 
 const socials = [
-  { href: "https://x.com", label: "PixelMart on X", Icon: XIcon },
+  { href: "https://x.com/FozleElaheBappi", label: "PixelMart on X", Icon: XIcon },
   { href: "https://github.com/febappi", label: "PixelMart on GitHub", Icon: GitHubIcon },
   { href: "https://www.linkedin.com/in/febappi", label: "PixelMart on LinkedIn", Icon: LinkedInIcon },
   { href: "https://www.facebook.com/febappi", label: "PixelMart on Facebook", Icon: FacebookIcon },
